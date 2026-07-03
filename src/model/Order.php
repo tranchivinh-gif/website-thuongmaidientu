@@ -51,7 +51,9 @@ class Order
         if (!$conn) {
             die("Lỗi kết nối database!");
         }
-        $sql = "select * from `order` where UserID = $userid";
+        $sql = "select * from `order` 
+        where UserID = $userid
+        order by OrderDate desc";
         $result = $conn->query($sql);
 
         $data = [];
@@ -83,7 +85,8 @@ class Order
             join order_detail od on o.OrderID = od.OrderID
             join product p on p.ProductID = od.ProductID
             where p.ShopID = $shopid
-            GROUP by o.OrderID";
+            GROUP by o.OrderID
+            order by OrderDate desc";
 
         $result = $conn->query($sql);
         if (!$result) {
@@ -118,7 +121,7 @@ class Order
             from `order` o 
             join order_detail od on o.OrderID = od.OrderID 
             join product p on p.ProductID = od.ProductID 
-            where o.OrderID = $orderid and p.ShopID = $shopid";
+            where o.OrderID = $orderid and p.ShopID = $shopid;";
 
         $result = $conn->query($sql);
 

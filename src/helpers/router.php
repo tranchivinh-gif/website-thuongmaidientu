@@ -115,7 +115,16 @@ function router()
             break;
 
         case 'handlerequest':
+
+            if (!isset($_POST["orderid"]) && !isset($_POST["productid"])) {
+                echo '<script>
+                        window.location.href="?page=order-manager";
+                    </script>';
+                return;
+            }
+
             include_once __DIR__ . "/../view/vhandlerequest.php";
+            handleRequest();
             break;
 
         default:

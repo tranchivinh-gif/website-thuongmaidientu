@@ -188,7 +188,7 @@ function renderOrdersByUser($userid)
     }
 }
 
-// hàm rendeer chi tiết đơn hàng của 1 đơn hàng
+// hàm render chi tiết đơn hàng của 1 đơn hàng
 function renderOrderDetail($orderid)
 {
     $orderDetailCtrl = new OrderDetailCtrl();
@@ -218,30 +218,51 @@ function renderOrderDetail($orderid)
     }
 }
 
-// hàm xử lý cập nhật trạng thái nhận hàng hay trả hàng của khách
+// hàm xử lý cập nhật trạng thái nhận hàng hay trả hàng của khách hay hủy
 function handleChangeStatusOfOrderDetailByCustomer($orderDetailCtrl)
 {
     if (isset($_POST["status"]) && $_POST["status"] !== "") {
-
         redictReturnOfOrder();
-
-        // if ($orderDetailCtrl->updateStatusOfOrderDetail($_POST["status"], $_POST["orderid"], $_POST["productid"])) {
-        //     echo '<script>
-        //                 window.location.href="?page=order-detail&orderid=' . $_POST["orderid"] . '";
-        //             </script>';
-        // } else {
-        //     die("loi cap nhat trang thai, sua ngay dong 210, order.php!");
-        // }
     }
 }
 
-// hàm chuyển tới trang hoàn hàng cho khách hàng
+// hàm xử lý redict 
 function redictReturnOfOrder()
 {
+    // nếu bấm nút hủy
+    if ($_POST["status"] == "cancel") {
+        // die("hiy");
+        $orderDetailCtrl = new OrderDetailCtrl();
+        if ($orderDetailCtrl->updateStatusOfOrderDetail($_POST["status"], $_POST["orderid"], $_POST["productid"])) {
+            echo '<script>
+                window.location.href="?page=order-detail&orderid=' . $_POST["orderid"] . '";
+            </script>';
+        } else {
+            echo '<script>
+                alert("có lỗi!");
+            </script>';
+        }
+    }
+
+    // nếu bấm nút hoàn hàng
     if ($_POST["status"] == "return") {
         echo '<script>
                 window.location.href="?page=return&orderid=' . $_POST["orderid"] . '&productid=' . $_POST["productid"] . '";
             </script>';
+    }
+
+    // nếu bấm nút đã nhận
+    if ($_POST["status"] == "completed") {
+        $orderDetailCtrl = new OrderDetailCtrl();
+        if ($orderDetailCtrl->updateStatusOfOrderDetail($_POST["status"], $_POST["orderid"], $_POST["productid"])) {
+            echo '<script>
+                window.location.href="?page=order-detail&orderid=' . $_POST["orderid"] . '";
+            </script>';
+        } else {
+            echo '<script>
+                alert("có lỗi!");
+            </script>';
+        }
     }
 }
 
@@ -264,7 +285,7 @@ function handleReturnOfOrder()
 
             $orderDetailCtrl = new OrderDetailCtrl();
 
-            if ($orderDetailCtrl->updateStatusOfOrderDetailForRequest($data["orderid"], $data["productid"])) {
+            if ($orderDetailCtrl->updateStatusOfOrderDetail('requested', $data["orderid"], $data["productid"])) {
                 echo '<script>
                         window.location.href="?page=order-detail&orderid=' . $data["orderid"] . '";
                     </script>';
@@ -277,6 +298,12 @@ function handleReturnOfOrder()
 function renderOrderDetailAction($status, $orderid, $productid)
 {
     switch ($status) {
+
+        case "cancel":
+            return '
+            <button disabled>
+                Đã hủy
+            </button>';
 
         case "pending":
             return '
@@ -297,7 +324,7 @@ function renderOrderDetailAction($status, $orderid, $productid)
                 <input type="hidden" name="productid" value="' . $productid . '">
                 <input type="hidden" name="status" value="completed">
 
-                <button type="submit">
+                <button type="submit" onclick="return confirm(\'Sau khi xác nhận, bạn sẽ không thể hoàn hàng nữa! Đồng ý chứ?\')">
                     Đã nhận
                 </button>
             </form>
@@ -311,6 +338,18 @@ function renderOrderDetailAction($status, $orderid, $productid)
                     Hoàn hàng
                 </button>
             </form>';
+
+        case "return":
+            return '
+            <button disabled>
+                Đang hoàn hàng
+            </button>';
+
+        case "unreturn":
+            return '
+            <button disabled>
+                Yêu cầu bị từ chối
+            </button>';
 
         case "requested":
             return '
@@ -405,11 +444,13 @@ function renderOrderDetailList($orderid, $shopid)
             echo '<input type="hidden" name="orderid" value="' . $item["OrderID"] . '">';
             echo '<input type="hidden" name="productid" value="' . $item["ProductID"] . '">';
 
-            echo '<select name="status" ' . ($item["Status"] == "completed" ? 'disabled' : '') . ' onchange=\'if(confirm("Xác nhận đổi trạng thái?")) this.form.submit(); else location.reload();\'>';
+            echo '<select name="status" ' . ($item["Status"] == "unreturn" || $item["Status"] == "completed" ? 'disabled' : '') . ' onchange=\'if(confirm("Xác nhận đổi trạng thái?")) this.form.submit(); else location.reload();\'>';
 
             echo '<option disabled value="pending" ' . ($item["Status"] == "pending" ? 'selected' : '') . '>Chờ xử lý</option>';
-            echo '<option value="shipping" ' . ($item["Status"] == "return" || $item["Status"] == "requested" ? 'disabled' : '') . ' ' . ($item["Status"] == "shipping" ? 'selected' : '') . '>Giao hàng</option>';
-            echo '<option disabled value="completed" ' . ($item["Status"] == "completed" ? 'selected' : '') . '>Hoàn thành</option>';
+            echo '<option value="shipping" ' . ($item["Status"] == "cancel" || $item["Status"] == "return" || $item["Status"] == "unreturn" || $item["Status"] == "requested" ? 'disabled' : '') . ' ' . ($item["Status"] == "shipping" ? 'selected' : '') . '>Giao hàng</option>';
+            echo '<option value="return" ' . ($item["Status"] == "cancel" || $item["Status"] == "unreturn" || $item["Status"] == "completed" || $item["Status"] == "pending" || $item["Status"] == "shipping" ? 'disabled' : '') . ' ' . ($item["Status"] == "return" ? 'selected' : '') . '>Đang hoàn hàng</option>';
+            echo '<option value="completed"' . ($item["Status"] == "cancel" || $item["Status"] == "completed" || $item["Status"] == "pending" || $item["Status"] == "shipping" ? 'disabled' : '') . ' ' . ($item["Status"] == "completed" ? 'selected' : '') . '>Hoàn thành</option>';
+            echo '<option disabled value="cancel" ' . ($item["Status"] == "cancel" ? 'selected' : '') . '>Đã hủy</option>';
 
             echo '</select>';
 
@@ -438,10 +479,6 @@ function handleChangeStatusOfOrderDetail()
     if (!isset($_POST["status"])) {
         return;
     }
-
-    // if ($_POST["status"] === "completed") {
-    //     return;
-    // }
 
     $orderdetailCtrl->updateStatusOfOrderDetail(
         $_POST["status"],
