@@ -43,7 +43,10 @@ class OrderDetail
         if (!$conn) {
             die("Lỗi kết nối database!");
         }
-        $sql = "select od.*, p.ProductName from `order_detail` od join product p on p.ProductID = od.ProductID where OrderID = $orderid";
+        $sql = "select od.*, p.ProductName 
+                from `order_detail` od join product p 
+                on p.ProductID = od.ProductID 
+                where OrderID = $orderid;";
         $result = $conn->query($sql);
 
         $data = [];
@@ -66,8 +69,14 @@ class OrderDetail
         }
 
         $sql = "update order_detail
-            set Status = '$status'
-            where OrderID = $orderid and ProductID = $productid and Status not in ('completed', 'return')";
+        set Status = '$status'
+        where OrderID = $orderid
+          and ProductID = $productid
+          and Status <> 'completed'
+          and not (
+                (Status = 'shipping' and '$status' = 'cancel')
+             or (Status = 'cancel' and '$status' = 'shipping')
+          )";
 
         return $conn->query($sql);
     }
@@ -91,22 +100,5 @@ class OrderDetail
         }
 
         return $data;
-    }
-
-    // cập nhật trạng thái chi tiết đơn hàng đối với hành động trả hàng
-    public function updateStatusOfOrderDetailForRequest($orderid, $productid)
-    {
-        $db = new Database();
-        $conn = $db->moKetNoi();
-
-        if (!$conn) {
-            die("Lỗi kết nối database!");
-        }
-
-        $sql = "update order_detail
-            set Status = 'requested'
-            where OrderID = $orderid and ProductID = $productid and Status not in ('completed', 'return')";
-
-        return $conn->query($sql);
     }
 }

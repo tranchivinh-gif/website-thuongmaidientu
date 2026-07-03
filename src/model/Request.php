@@ -76,4 +76,21 @@ class Request
 
         return $data;
     }
+
+    // hàm cập nhật trạng thái yêu cầu của khách hàng
+    public function updateStatusOfRequestOfCustomer($requestid, $status)
+    {
+        $db = new Database();
+        $conn = $db->moKetNoi();
+
+        if (!$conn) {
+            die("Lỗi kết nối database!");
+        }
+
+        $sql = "update customer_request 
+                set Status = '$status'
+                where RequestID = $requestid";
+
+        return $conn->query($sql);
+    }
 }

@@ -30,4 +30,11 @@ class RequestCtrl
             "customerrequestlist" => $result
         ];
     }
+
+    // hàm cập nhật trạng thái yêu cầu của khách hàng
+    public function updateStatusOfRequestOfCustomer($requestid, $status)
+    {
+        $customerRequestModel = new Request();
+        return $customerRequestModel->updateStatusOfRequestOfCustomer($requestid, $status);
+    }
 }
