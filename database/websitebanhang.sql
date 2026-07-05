@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jun 27, 2026 at 04:40 PM
+-- Generation Time: Jul 05, 2026 at 03:29 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -95,6 +95,38 @@ CREATE TABLE `customer_request` (
   `Status` varchar(50) NOT NULL DEFAULT 'pending',
   `Image` varchar(500) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Triggers `customer_request`
+--
+DELIMITER $$
+CREATE TRIGGER `trg_accept_return` AFTER UPDATE ON `customer_request` FOR EACH ROW begin
+    if old.Status <> 'accept'
+       and new.Status = 'accept' then
+
+        update order_detail
+        set Status = 'return'
+        where OrderID = new.OrderID 
+        and ProductID = new.ProductID;
+
+    end if;
+end
+$$
+DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `trg_unaccept_return` AFTER UPDATE ON `customer_request` FOR EACH ROW begin
+    if old.Status <> 'unaccept'
+       and new.Status = 'unaccept' then
+
+        update order_detail
+        set Status = 'completed'
+        where OrderID = new.OrderID 
+        and ProductID = new.ProductID;
+
+    end if;
+end
+$$
+DELIMITER ;
 
 -- --------------------------------------------------------
 
