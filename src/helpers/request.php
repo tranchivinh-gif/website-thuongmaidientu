@@ -2,7 +2,7 @@
 
 include_once __DIR__ . "/../controller/RequestCtrl.php";
 
-// hàm render trang các yêu cầu của khách hàng
+// hàm render trang các yêu cầu của khách hàng cho shop
 function renderCustomerRequestByOrderID($orderid, $productid)
 {
     $requestCtrl = new RequestCtrl();
@@ -17,6 +17,7 @@ function renderCustomerRequestByOrderID($orderid, $productid)
 
     $requests = $result["customerrequestlist"];
 
+    // kiểm tra rỗng
     if (empty($requests)) {
         echo "<tr><td colspan='8'>Không có yêu cầu nào</td></tr>";
         return;
@@ -32,11 +33,7 @@ function renderCustomerRequestByOrderID($orderid, $productid)
         echo "<td>{$item["Content"]}</td>";
 
         // ảnh
-        if (!empty($item["Image"])) {
-            echo "<td><img class='img' src='{$item["Image"]}' width='80'></td>";
-        } else {
-            echo "<td>Không có ảnh</td>";
-        }
+        echo "<td><img class='img' src='{$item["Image"]}' width='80'></td>";
 
         echo "<td>
                 <button name='btnaccept'>duyệt</button>
@@ -50,34 +47,29 @@ function renderCustomerRequestByOrderID($orderid, $productid)
     function handleRequest()
     {
         $requestCtrl = new RequestCtrl();
+
+        $result = false;
+
+        // duyệt hoàn hàng - cập nhật trạng thái yêu cầu sau khi shop phê duyệt
         if (isset($_POST["btnaccept"])) {
             $result = $requestCtrl->updateStatusOfRequestOfCustomer($_POST["requestid"], "accept");
-            if ($result) {
-                echo '<script>
-                    alert("Hoàn tất!");
-                    window.location.href="?page=order-manager";
-                </script>';
-            } else {
-                echo '<script>
-                alert("Lỗi!");
-                window.location.href="?page=home";
-            </script>';
-            }
         }
 
+        // từ chối hoàn hàng - cập nhật trạng thái yêu cầu sau khi shop phê duyệt
         if (isset($_POST["btnunaccept"])) {
             $result = $requestCtrl->updateStatusOfRequestOfCustomer($_POST["requestid"], "unaccept");
-            if ($result) {
-                echo '<script>
-                    alert("Hoàn tất!");
-                    window.location.href="?page=order-manager";
-                </script>';
-            } else {
-                echo '<script>
-                alert("Lỗi!");
-                window.location.href="?page=home";
-            </script>';
-            }
+        }
+
+        if ($result) {
+            echo '<script>
+                        alert("Hoàn tất!");
+                        window.location.href="?page=order-manager";
+                    </script>';
+        } else {
+            echo '<script>
+                        alert("Lỗi!");
+                        window.location.href="?page=home";
+                    </script>';
         }
     }
 }

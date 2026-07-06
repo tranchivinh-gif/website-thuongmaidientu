@@ -53,6 +53,7 @@ class Order
         }
         $sql = "select * from `order` 
         where UserID = $userid
+        and Status <> 'completed'
         order by OrderDate desc";
         $result = $conn->query($sql);
 
@@ -132,5 +133,22 @@ class Order
         }
 
         return $data;
+    }
+
+    // hàm cập nhật trạng thái hoàn thành của bảng Order đối với Khách hàng
+    public function updateStatusOrderOfUserID($userid, $orderid)
+    {
+        $db = new Database();
+        $conn = $db->moKetNoi();
+
+        if (!$conn) {
+            die("Lỗi kết nối database!");
+        }
+
+        $sql = "update `order` 
+                set Status = 'completed'
+                where UserID = $userid and OrderID = $orderid";
+
+        return  $conn->query($sql);
     }
 }

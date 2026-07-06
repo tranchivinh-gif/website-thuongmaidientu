@@ -98,6 +98,7 @@ function router()
 
         case 'order-detail':
             include_once __DIR__ . "/../view/vorderdetail.php";
+            updateStatusOfOrder($_GET["orderid"]);
             break;
 
         case 'order-manager':

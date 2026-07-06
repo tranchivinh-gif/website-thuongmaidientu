@@ -160,10 +160,9 @@ function ridect($count, $cartID, $cartCtrl)
     }
 }
 
-// hàm render các hóa đơn của khách hàng
+// hàm render các hóa đơn của khách hàng (chỉ lấy những đơn hàng chưa hoàn thành)
 function renderOrdersByUser($userid)
 {
-
     $orderCtrl = new OrderCtrl();
     $response = $orderCtrl->getAllOrderByUserID($userid);
 
@@ -176,6 +175,7 @@ function renderOrdersByUser($userid)
     $orders = $response["orderlist"];
 
     foreach ($orders as $order) {
+
         echo "<tr>";
         echo "<td>" . $order["OrderID"] . "</td>";
         echo "<td>" . $order["OrderDate"] . "</td>";
@@ -185,6 +185,41 @@ function renderOrdersByUser($userid)
                 <a href='?page=order-detail&orderid=" . $order["OrderID"] . "'>Chi tiết</a>
               </td>";
         echo "</tr>";
+    }
+}
+
+// hàm kiểm tra trạng thái của tất cả chi tiết đơn hàng của 1 đơn hàng
+function checkStatusOfOrderDetail($orderid)
+{
+    $orderDetailCtrl = new OrderDetailCtrl();
+
+    $response = $orderDetailCtrl->getAllOrderDetailByOrderID($orderid);
+
+    // duyệt từng chi tiết đơn hàng và kiểm tra
+    foreach ($response["orderdetaillist"] as $item) {
+        if ($item["Status"] != "completed" && $item["Status"] != "cancel") {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+// hàm cập nhật trạng thái của bảng order khi đã hoàn thành hết đơn hàng đó
+function updateStatusOfOrder($orderid)
+{
+    // gọi hàm kiểm tra từng hóa đơn
+    if (checkStatusOfOrderDetail($orderid)) {
+
+        $orderCtrl = new OrderCtrl();
+
+        // cập nhật trạng thái hoàn thành của bảng Order
+        if ($orderCtrl->updateStatusOrderOfUserID($_SESSION["user"]["UserID"], $orderid)) {
+            echo '<script>
+                alert("Bạn đã hoàn thành đơn hàng này!");
+                window.location.href="?page=myorder";
+            </script>';
+        }
     }
 }
 
@@ -200,7 +235,8 @@ function renderOrderDetail($orderid)
         return;
     }
 
-    handleChangeStatusOfOrderDetailByCustomer($orderDetailCtrl);
+    // xử lý sự thay đổi trạng thái trong chi tiết hóa đơn ở trang khách hàng
+    handleChangeStatusOfOrderDetailByCustomer();
 
     foreach ($response["orderdetaillist"] as $item) {
         echo "<tr>";
@@ -208,10 +244,12 @@ function renderOrderDetail($orderid)
         echo "<td>{$item["Quantity"]}</td>";
 
         echo "<td>"
+            // hiển thị nút thao tác tương ứng với các trạng thái
             . renderOrderDetailAction(
                 $item["Status"],
                 $orderid,
-                $item["ProductID"]
+                $item["ProductID"],
+                $item["Quantity"]
             )
             . "</td>";
         echo "</tr>";
@@ -219,8 +257,9 @@ function renderOrderDetail($orderid)
 }
 
 // hàm xử lý cập nhật trạng thái nhận hàng hay trả hàng của khách hay hủy
-function handleChangeStatusOfOrderDetailByCustomer($orderDetailCtrl)
+function handleChangeStatusOfOrderDetailByCustomer()
 {
+    // thay đổi nút select thì kích hoạt
     if (isset($_POST["status"]) && $_POST["status"] !== "") {
         redictReturnOfOrder();
     }
@@ -231,9 +270,14 @@ function redictReturnOfOrder()
 {
     // nếu bấm nút hủy
     if ($_POST["status"] == "cancel") {
-        // die("hiy");
         $orderDetailCtrl = new OrderDetailCtrl();
+        // cập nhật trạng thái chi tiết đơn hàng đó
         if ($orderDetailCtrl->updateStatusOfOrderDetail($_POST["status"], $_POST["orderid"], $_POST["productid"])) {
+
+            // cập nhật lại số lượng sản phẩm tồn kho
+            $productCtrl = new ProductCtrl();
+            $productCtrl->updateQualityOfProduct($_POST["productid"], $_POST["quality"]);
+
             echo '<script>
                 window.location.href="?page=order-detail&orderid=' . $_POST["orderid"] . '";
             </script>';
@@ -253,7 +297,9 @@ function redictReturnOfOrder()
 
     // nếu bấm nút đã nhận
     if ($_POST["status"] == "completed") {
+
         $orderDetailCtrl = new OrderDetailCtrl();
+        // cập nhật trạng thái chi tiết đơn hàng đó
         if ($orderDetailCtrl->updateStatusOfOrderDetail($_POST["status"], $_POST["orderid"], $_POST["productid"])) {
             echo '<script>
                 window.location.href="?page=order-detail&orderid=' . $_POST["orderid"] . '";
@@ -264,6 +310,9 @@ function redictReturnOfOrder()
             </script>';
         }
     }
+
+    // kiểm tra và cập nhật trạng thái của bảng Order sau khi thực hiện các thao tác trên
+    updateStatusOfOrder($_POST["orderid"]);
 }
 
 // hàm xử lý hoàn hàng cho khách hàng
@@ -281,10 +330,12 @@ function handleReturnOfOrder()
 
         $requestCtrl = new Request();
 
+        // khách hàng tạo mới yêu cầu
         if ($requestCtrl->createNewRequest($data)) {
 
             $orderDetailCtrl = new OrderDetailCtrl();
 
+            // cập nhật trạng thái chi tiết đơn hàng đó
             if ($orderDetailCtrl->updateStatusOfOrderDetail('requested', $data["orderid"], $data["productid"])) {
                 echo '<script>
                         window.location.href="?page=order-detail&orderid=' . $data["orderid"] . '";
@@ -294,8 +345,8 @@ function handleReturnOfOrder()
     }
 }
 
-// hàm render nút
-function renderOrderDetailAction($status, $orderid, $productid)
+// hàm render nút dựa vào trạng thái của các chi tiết đơn hàng
+function renderOrderDetailAction($status, $orderid, $productid, $quality)
 {
     switch ($status) {
 
@@ -310,6 +361,7 @@ function renderOrderDetailAction($status, $orderid, $productid)
             <form method="POST">
                 <input type="hidden" name="orderid" value="' . $orderid . '">
                 <input type="hidden" name="productid" value="' . $productid . '">
+                <input type="hidden" name="quality" value="' . $quality . '">
                 <input type="hidden" name="status" value="cancel">
 
                 <button type="submit">
@@ -431,6 +483,7 @@ function renderOrderDetailList($orderid, $shopid)
 
         echo '<td>';
 
+        // đơn hàng ở trạng thái có yêu cầu của khách hàng
         if ($item["Status"] == "requested") {
             echo '<form action="?page=handlerequest" method = "POST">';
             echo '<input type="hidden" name="orderid" value="' . $item["OrderID"] . '">';
@@ -464,30 +517,30 @@ function renderOrderDetailList($orderid, $shopid)
     }
 }
 
-// hàm xử lý trạng thái của chi tiết đơn hàng
+// hàm xử lý trạng thái của chi tiết đơn hàng khi thay đổi
 function handleChangeStatusOfOrderDetail()
 {
     $orderdetailCtrl = new OrderDetailCtrl();
 
+    // xử lý khi bấm xử lý yêu cầu với đơn hàng có yêu cầu
     if (isset($_POST["btnrequest"])) {
-        echo '
-    <script>
-        window.location.href="?page=orderdetail-manager&&orderid=' . $_POST["orderid"] . '";
-    </script>';
+        echo '<script>
+                window.location.href="?page=orderdetail-manager&&orderid=' . $_POST["orderid"] . '";
+            </script>';
     }
 
     if (!isset($_POST["status"])) {
         return;
     }
 
+    // cập nhật trạng thái tương ứng
     $orderdetailCtrl->updateStatusOfOrderDetail(
         $_POST["status"],
         $_POST["orderid"],
         $_POST["productid"]
     );
 
-    echo '
-    <script>
-        window.location.href="?page=orderdetail-manager&&orderid=' . $_POST["orderid"] . '";
-    </script>';
+    echo '<script>
+            window.location.href="?page=orderdetail-manager&&orderid=' . $_POST["orderid"] . '";
+        </script>';
 }

@@ -153,4 +153,11 @@ class ProductCtrl
 
         return $result;
     }
+
+    // hàm cập nhật số lượng sản phẩm sau khi hủy đơn hàng
+    public function updateQualityOfProduct($productid, $quality)
+    {
+        $productModel = new Product();
+        return $productModel->updateQualityOfProduct($productid, $quality);
+    }
 }

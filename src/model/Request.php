@@ -54,6 +54,7 @@ class Request
 
         $sql = "select 
                 cr.RequestID,
+                cr.OrderID,
                 u.UserName,
                 u.Phone,
                 p.ProductName,

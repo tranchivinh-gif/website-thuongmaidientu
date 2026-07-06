@@ -66,4 +66,11 @@ class OrderCtrl
             "orderdetail" => $result
         ];
     }
+
+    // hàm cập nhật trạng thái hoàn thành của bảng Order đối với Khách hàng
+    public function updateStatusOrderOfUserID($userid, $orderid)
+    {
+        $orderModel = new Order();
+        return $orderModel->updateStatusOrderOfUserID($userid, $orderid);
+    }
 }

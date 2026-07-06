@@ -187,6 +187,7 @@ class Product
         return false;
     }
 
+    // hàm lấy chi tiết sản phẩm
     public function getProductDetail($productid)
     {
         $db = new Database();
@@ -260,6 +261,23 @@ class Product
         }
 
         $sql = "update product set Stock = Stock - $quanlity where ProductID = $productid";
+        return $conn->query($sql);
+    }
+
+    // hàm cập nhật số lượng sản phẩm sau khi hủy đơn hàng
+    public function updateQualityOfProduct($productid, $quality)
+    {
+        $db = new Database();
+        $conn = $db->moKetNoi();
+
+        if (!$conn) {
+            die("Lỗi kết nối database!");
+        }
+
+        $sql = "update product
+                set Stock = Stock + $quality
+                where ProductID = $productid";
+
         return $conn->query($sql);
     }
 }
