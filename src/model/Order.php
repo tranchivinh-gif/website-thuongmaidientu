@@ -51,10 +51,12 @@ class Order
         if (!$conn) {
             die("Lỗi kết nối database!");
         }
+
         $sql = "select * from `order` 
-        where UserID = $userid
-        and Status <> 'completed'
-        order by OrderDate desc";
+                where UserID = $userid
+                and Status <> 'completed'
+                order by OrderDate desc";
+
         $result = $conn->query($sql);
 
         $data = [];
@@ -150,5 +152,42 @@ class Order
                 where UserID = $userid and OrderID = $orderid";
 
         return  $conn->query($sql);
+    }
+
+    // hàm lấy giá tiền dựa vào orderid và productid nhằm tính lại tổng tiền order
+    public function getTotalOfOrderDetail($orderid, $productid)
+    {
+        $db = new Database();
+        $conn = $db->moKetNoi();
+
+        if (!$conn) {
+            die("Lỗi kết nối database!");
+        }
+
+        $sql = "select (Quantity * UnitPrice) as Total
+                from order_detail
+                where OrderID = $orderid and ProductID = $productid";
+
+        return $conn->query($sql)->fetch_assoc();
+    }
+
+    // hàm cập nhật tổng tiền sau khi hủy đơn hàng
+    public function updateTotalOfOrder($orderid, $productid)
+    {
+        $db = new Database();
+        $conn = $db->moKetNoi();
+
+        if (!$conn) {
+            die("Lỗi kết nối database!");
+        }
+
+        // lấy tổng tiền
+        $total = floatval($this->getTotalOfOrderDetail($orderid, $productid)["Total"]);
+
+        $sql = "update `order`
+                set Total = Total - $total
+                where OrderID = $orderid";
+
+        return $conn->query($sql);
     }
 }
