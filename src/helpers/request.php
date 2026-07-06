@@ -48,7 +48,7 @@ function renderCustomerRequestByOrderID($orderid, $productid)
     {
         $requestCtrl = new RequestCtrl();
 
-        $result = false;
+        $result = null;
 
         // duyệt hoàn hàng - cập nhật trạng thái yêu cầu sau khi shop phê duyệt
         if (isset($_POST["btnaccept"])) {
@@ -58,6 +58,10 @@ function renderCustomerRequestByOrderID($orderid, $productid)
         // từ chối hoàn hàng - cập nhật trạng thái yêu cầu sau khi shop phê duyệt
         if (isset($_POST["btnunaccept"])) {
             $result = $requestCtrl->updateStatusOfRequestOfCustomer($_POST["requestid"], "unaccept");
+        }
+
+        if ($result == null) {
+            return;
         }
 
         if ($result) {

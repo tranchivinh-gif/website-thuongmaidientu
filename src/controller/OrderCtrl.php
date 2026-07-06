@@ -73,4 +73,11 @@ class OrderCtrl
         $orderModel = new Order();
         return $orderModel->updateStatusOrderOfUserID($userid, $orderid);
     }
+
+    // hàm cập nhật tổng tiền sau khi hủy đơn hàng
+    public function updateTotalOfOrder($orderid, $productid)
+    {
+        $orderModel = new Order();
+        return $orderModel->updateTotalOfOrder($orderid, $productid);
+    }
 }

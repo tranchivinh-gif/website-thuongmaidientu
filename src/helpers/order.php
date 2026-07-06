@@ -249,7 +249,8 @@ function renderOrderDetail($orderid)
                 $item["Status"],
                 $orderid,
                 $item["ProductID"],
-                $item["Quantity"]
+                $item["Quantity"],
+                $item["UnitPrice"]
             )
             . "</td>";
         echo "</tr>";
@@ -268,15 +269,21 @@ function handleChangeStatusOfOrderDetailByCustomer()
 // hàm xử lý redict 
 function redictReturnOfOrder()
 {
+    $orderDetailCtrl = new OrderDetailCtrl();
+    $productCtrl = new ProductCtrl();
+    $orderCtrl = new OrderCtrl();
+
     // nếu bấm nút hủy
     if ($_POST["status"] == "cancel") {
-        $orderDetailCtrl = new OrderDetailCtrl();
+
         // cập nhật trạng thái chi tiết đơn hàng đó
         if ($orderDetailCtrl->updateStatusOfOrderDetail($_POST["status"], $_POST["orderid"], $_POST["productid"])) {
 
             // cập nhật lại số lượng sản phẩm tồn kho
-            $productCtrl = new ProductCtrl();
             $productCtrl->updateQualityOfProduct($_POST["productid"], $_POST["quality"]);
+
+            // tính lại tiền cho bảng order
+            $orderCtrl->updateTotalOfOrder($_POST["orderid"], $_POST["productid"]);
 
             echo '<script>
                 window.location.href="?page=order-detail&orderid=' . $_POST["orderid"] . '";
@@ -298,7 +305,6 @@ function redictReturnOfOrder()
     // nếu bấm nút đã nhận
     if ($_POST["status"] == "completed") {
 
-        $orderDetailCtrl = new OrderDetailCtrl();
         // cập nhật trạng thái chi tiết đơn hàng đó
         if ($orderDetailCtrl->updateStatusOfOrderDetail($_POST["status"], $_POST["orderid"], $_POST["productid"])) {
             echo '<script>
@@ -346,7 +352,7 @@ function handleReturnOfOrder()
 }
 
 // hàm render nút dựa vào trạng thái của các chi tiết đơn hàng
-function renderOrderDetailAction($status, $orderid, $productid, $quality)
+function renderOrderDetailAction($status, $orderid, $productid, $quality, $UnitPrice)
 {
     switch ($status) {
 
@@ -531,6 +537,12 @@ function handleChangeStatusOfOrderDetail()
 
     if (!isset($_POST["status"])) {
         return;
+    }
+
+    if ($_POST["status"] == "completed") {
+        // tính lại tiền cho bảng order
+        $orderCtrl = new OrderCtrl();
+        $orderCtrl->updateTotalOfOrder($_POST["orderid"], $_POST["productid"]);
     }
 
     // cập nhật trạng thái tương ứng
