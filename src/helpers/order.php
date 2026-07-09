@@ -321,17 +321,55 @@ function redictReturnOfOrder()
     updateStatusOfOrder($_POST["orderid"]);
 }
 
+// Hàm upload ảnh hoàn hàng
+function uploadReturnImage()
+{
+    $folder = "./img/return_img/";
+
+    $file = $_FILES["txtimg"];
+
+    $allow = ["jpg", "jpeg", "png", "webp"];
+
+    $ext = strtolower(pathinfo($file["name"], PATHINFO_EXTENSION));
+
+    // Kiểm tra định dạng
+    if (!in_array($ext, $allow)) {
+        return false;
+    }
+
+    // Tạo tên ảnh mới
+    $imageName = time() . "." . $ext;
+
+    $path = $folder . $imageName;
+
+    // Upload ảnh
+    if (move_uploaded_file($file["tmp_name"], $path)) {
+        return $imageName;
+    }
+
+    return false;
+}
+
 // hàm xử lý hoàn hàng cho khách hàng
 function handleReturnOfOrder()
 {
     if (isset($_POST["btnreturn"])) {
+
+        // Upload ảnh
+        $image = uploadReturnImage();
+
+        if ($image == false) {
+            echo "Upload ảnh thất bại!";
+            return;
+        }
+
         $data = [
             "userid" => $_SESSION["user"]["UserID"],
             "orderid" => $_GET["orderid"],
             "productid" => $_GET["productid"],
             "title" => "return",
             "content" => $_POST["txtcontent"],
-            "image" => $_FILES["txtimg"]["name"]
+            "image" => $image
         ];
 
         $requestCtrl = new Request();
