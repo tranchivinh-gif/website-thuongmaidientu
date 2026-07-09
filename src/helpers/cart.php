@@ -58,6 +58,12 @@ function renderProductInCart()
         echo '<td>
                 <input type="text"
                     value="' . number_format($product["Price"]) . ' VNĐ"
+                    readonly>
+            </td>';
+
+        echo '<td>
+                <input type="hidden"
+                    value="' . ($product["Price"]) . ' VNĐ"
                     readonly
                     id="price_' . $product["ProductID"] . '"
                     data-price="' . $product["Price"] . '"
@@ -78,12 +84,10 @@ function renderProductInCart()
     echo '<td colspan="3">Tổng Cộng:</td>';
 
     // tổng tiền (readonly)
-    echo '<td colspan="2">  
-            <input type="text"
+    echo ' <input type="text"
                    value="' . number_format(0) . ' VNĐ"
                    readonly id="total_price"
-                   name = "totalPrice">
-          </td>';
+                   name = "totalPrice">';
 
     echo '</tr>';
 

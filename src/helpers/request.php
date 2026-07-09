@@ -33,7 +33,7 @@ function renderCustomerRequestByOrderID($orderid, $productid)
         echo "<td>{$item["Content"]}</td>";
 
         // ảnh
-        echo "<td><img class='img' src='{$item["Image"]}' width='80'></td>";
+        echo "<td><img class='img' src='./../img/return_img/" . $item["Image"] . "' width='80'></td>";
 
         echo "<td>
                 <button name='btnaccept'>duyệt</button>

@@ -64,7 +64,6 @@ function renderProduct()
             echo '<p>Giá: <s>' . number_format($p['Price'], 0, ',', '.') . '</s> vnđ</p>';
             echo '<p>Giảm còn: ' . number_format($p['Discount'], 0, ',', '.') . ' vnđ</p>';
         }
-        echo '<p>' . $p['Description'] . '</p>';
         echo '</a></div>';
     }
 
