@@ -4,10 +4,11 @@
 $router->get('/', 'HomeController@index');
 
 // đăng nhập
-$router->get('/login', 'AuthController@login');
+$router->post('/login', 'AuthController@handleLogin', ['GuestMiddleware']);
+$router->get('/login', 'AuthController@login', ['GuestMiddleware']);
 
 // đăng ký
-$router->get('/signup', 'AuthController@signup');
+$router->get('/signup', 'AuthController@signup', ['GuestMiddleware']);
 
 // sản phẩm
 $router->get('/products', 'ProductController@index');

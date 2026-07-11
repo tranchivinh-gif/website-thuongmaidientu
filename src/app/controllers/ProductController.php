@@ -1,14 +1,15 @@
 <?php
 
-class ProductController
+class ProductController extends BaseController
 {
     public function index()
     {
-        $view = "products/index.php";
+        $user = $_SESSION['user'] ?? null;
 
-        require_once __DIR__ . './../views/layouts/header.php';
-        require_once __DIR__ . './../views/layouts/section.php';
-        require_once __DIR__ . './../views/layouts/footer.php';
+        $this->view(
+            "products/index.php",
+            ["user" => $user]
+        );
     }
 
     public function search()

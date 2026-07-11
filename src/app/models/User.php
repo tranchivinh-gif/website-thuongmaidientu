@@ -2,13 +2,13 @@
 
 class User extends BaseModel
 {
-    public function getAllUsers()
+    public function getUserByEmail($email)
     {
-        $sql = "SELECT * FROM users";
+        $sql = "SELECT * FROM user WHERE Email = ?";
 
         $stmt = $this->db->prepare($sql);
-        $stmt->execute();
+        $stmt->execute([$email]);
 
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 }

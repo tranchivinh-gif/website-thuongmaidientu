@@ -1,22 +1,34 @@
 <?php
 
-class AuthController
+class AuthController extends BaseController
 {
     public function login()
     {
-        $view = "auth/login.php";
+        $this->view("auth/login.php");
+    }
 
-        require_once __DIR__ . './../views/layouts/header.php';
-        require_once __DIR__ . "./../views/layouts/section.php";
-        require_once __DIR__ . './../views/layouts/footer.php';
+    public function handleLogin()
+    {
+        $authService = new AuthService();
+
+        $user = $authService->login(
+            $_POST["txtemail"],
+            $_POST["txtpassword"]
+        );
+
+        if ($user) {
+            $_SESSION["user"] = $user;
+            $this->redirect("/");
+        } else {
+            $this->view(
+                "auth/login.php",
+                ["error" => "Email hoặc mật khẩu không đúng"]
+            );
+        }
     }
 
     public function signup()
     {
-        $view = "auth/signup.php";
-
-        require_once __DIR__ . './../views/layouts/header.php';
-        require_once __DIR__ . "./../views/layouts/section.php";
-        require_once __DIR__ . './../views/layouts/footer.php';
+        $this->view("auth/signup.php");
     }
 }

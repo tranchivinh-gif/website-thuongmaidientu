@@ -1,14 +1,14 @@
 <?php
 
-class HomeController
+class HomeController extends BaseController
 {
     public function index()
     {
         $user = $_SESSION['user'] ?? null;
-        $view = "home.php";
 
-        require_once __DIR__ . './../views/layouts/header.php';
-        require_once __DIR__ . './../views/layouts/section.php';
-        require_once __DIR__ . './../views/layouts/footer.php';
+        $this->view(
+            "home.php",
+            ["user" => $user]
+        );
     }
 }
