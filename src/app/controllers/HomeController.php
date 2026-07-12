@@ -11,4 +11,11 @@ class HomeController extends BaseController
             ["user" => $user]
         );
     }
+
+    public function logout()
+    {
+        session_unset();
+        session_destroy();
+        $this->redirect("/");
+    }
 }

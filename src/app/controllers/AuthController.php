@@ -18,6 +18,7 @@ class AuthController extends BaseController
 
         if ($user) {
             $_SESSION["user"] = $user;
+            $_SESSION["success"] = "Đăng nhập thành công";
             $this->redirect("/");
         } else {
             $this->view(
@@ -30,5 +31,24 @@ class AuthController extends BaseController
     public function signup()
     {
         $this->view("auth/signup.php");
+    }
+
+    public function handleSignup()
+    {
+        $authService = new AuthService();
+
+        $status = $authService->signup($_POST);
+
+        if ($status["success"]) {
+            $this->view(
+                "auth/login.php",
+                ["success" => $status["message"]]
+            );
+        } else {
+            $this->view(
+                "auth/signup.php",
+                ["error" => $status["message"]]
+            );
+        }
     }
 }

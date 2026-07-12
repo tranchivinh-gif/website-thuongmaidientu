@@ -1,3 +1,15 @@
+<?php if (isset($success)): ?>
+<script>
+alert("<?= $success ?>");
+</script>
+<?php endif; ?>
+
+<?php if (isset($error)): ?>
+<script>
+alert("<?= $error ?>");
+</script>
+<?php endif; ?>
+
 <form action="/login" method="POST" class="formlogin">
     <table>
         <tr>

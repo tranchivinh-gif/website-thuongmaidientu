@@ -1,3 +1,9 @@
+<?php if (isset($error)): ?>
+<script>
+alert("<?= $error ?>");
+</script>
+<?php endif; ?>
+
 <form action="/signup" method="POST">
     <table>
         <tr>

@@ -10,6 +10,13 @@
 
 <body>
     <?php
+    if (isset($_SESSION["success"])) {
+        echo "<script>alert('{$_SESSION['success']}');</script>";
+        unset($_SESSION["success"]);
+    }
+    ?>
+
+    <?php
     $menus = [
         [
             'name' => 'Trang chủ',
@@ -18,12 +25,22 @@
         [
             'name' => 'Sản phẩm',
             'url'  => '/products'
-        ],
-        [
-            'name' => 'Đăng nhập',
-            'url'  => '/login'
         ]
     ];
+
+    if (isset($_SESSION["user"])) {
+
+        $menus[] = [
+            'name' => 'Đăng xuất',
+            'url'  => '/logout'
+        ];
+    } else {
+
+        $menus[] = [
+            'name' => 'Đăng nhập',
+            'url'  => '/login'
+        ];
+    }
     ?>
 
     <div class="container">
@@ -31,11 +48,11 @@
             <div class="nav">
                 <ul>
                     <?php foreach ($menus as $menu): ?>
-                    <li>
-                        <a href="<?= $menu['url'] ?>">
-                            <?= $menu['name'] ?>
-                        </a>
-                    </li>
+                        <li>
+                            <a href="<?= $menu['url'] ?>">
+                                <?= $menu['name'] ?>
+                            </a>
+                        </li>
                     <?php endforeach; ?>
                 </ul>
             </div>
