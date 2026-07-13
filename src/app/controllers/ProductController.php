@@ -18,7 +18,7 @@ class ProductController extends BaseController
             "products/index.php",
             [
                 "user" => $user,
-                "products" => $products
+                "products" => $products['data']
             ]
         );
     }
@@ -27,5 +27,24 @@ class ProductController extends BaseController
     {
         $keyword = $_GET['txtsearch'] ?? '';
         echo $keyword;
+    }
+
+    public function detail($id)
+    {
+        $user = $_SESSION['user'] ?? null;
+
+        $status = $this->productService->getProductDetail($id);
+
+        if ($status["success"]) {
+            $this->view(
+                "products/detail.php",
+                [
+                    "user" => $user,
+                    "product" => $status["data"]
+                ]
+            );
+        } else {
+            $this->redirect("/products");
+        }
     }
 }

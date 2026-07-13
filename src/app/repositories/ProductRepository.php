@@ -11,4 +11,38 @@ class ProductRepository extends BaseModel
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function getProductDetail($id)
+    {
+        $sql = "SELECT 
+                p.ProductID,
+                p.CategoryID,
+                p.ShopID,
+                p.ProductName,
+                p.Price,
+                p.Discount,
+                p.Description AS ProductDescription,
+                p.Image,
+                p.Stock,
+                p.Status,
+
+                c.CategoryName,
+                c.Description AS CategoryDescription,
+
+                s.ShopName,
+                s.Description AS ShopDescription,
+                s.Logo,
+                s.Status AS ShopStatus
+
+            FROM product p
+            LEFT JOIN category_product c ON p.CategoryID = c.CategoryID
+            LEFT JOIN shop s ON p.ShopID = s.ShopID
+            WHERE p.ProductID = ?";
+
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->execute([$id]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
 }

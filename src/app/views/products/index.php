@@ -16,7 +16,7 @@
             ?>
 
     <div class="product-card">
-        <a href="?page=product-detail&id=<?= $p["ProductID"] ?>">
+        <a href="/product/detail/<?= $p["ProductID"] ?>">
 
             <img src="/public/img/products/<?= $p["Image"] ?>" alt="<?= $p["ProductID"] ?>">
 

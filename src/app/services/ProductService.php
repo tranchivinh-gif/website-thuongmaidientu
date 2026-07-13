@@ -11,6 +11,26 @@ class ProductService
 
     public function getAllProducts()
     {
-        return $this->productRepository->getAllProducts();
+        return [
+            "success" => true,
+            "data" => $this->productRepository->getAllProducts()
+        ];
+    }
+
+    public function getProductDetail($id)
+    {
+        $product = $this->productRepository->getProductDetail($id);
+
+        if ($product) {
+            return [
+                "success" => true,
+                "data" => $product
+            ];
+        }
+
+        return [
+            "success" => false,
+            "message" => "Không tìm thấy sản phẩm"
+        ];
     }
 }

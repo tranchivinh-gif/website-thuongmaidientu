@@ -26,20 +26,28 @@ class Router
     {
         $uri = parse_url($uri, PHP_URL_PATH);
 
-        if (isset($this->routes[$method][$uri])) {
+        foreach ($this->routes[$method] ?? [] as $routeUri => $route) {
 
-            $route = $this->routes[$method][$uri];
+            $pattern = preg_replace('/\{[a-zA-Z]+\}/', '([0-9]+)', $routeUri);
 
-            [$controller, $action] = explode('@', $route['action']);
+            if (preg_match("#^" . $pattern . "$#", $uri, $matches)) {
 
-            foreach ($route['middleware'] as $middleware) {
-                (new $middleware())->handle();
+                array_shift($matches);
+
+                [$controller, $action] = explode('@', $route['action']);
+
+                foreach ($route['middleware'] as $middleware) {
+                    (new $middleware())->handle();
+                }
+
+                $controller = new $controller();
+
+                $controller->$action(...$matches);
+
+                return;
             }
-
-            $controller = new $controller();
-            $controller->$action();
-        } else {
-            echo "404 Not Found";
         }
+
+        echo "Bạn lại tinh nghịch rồi! =))";
     }
 }

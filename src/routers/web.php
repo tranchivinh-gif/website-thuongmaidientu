@@ -17,3 +17,9 @@ $router->get('/products', 'ProductController@index');
 
 // tìm kiếm sản phẩm
 $router->get('/search', 'ProductController@search');
+
+// chi tiết sản phẩm
+$router->get("/product/detail/{id}", "ProductController@detail");
+
+// giỏ hàng
+$router->get("/cart", "CartController@index");
