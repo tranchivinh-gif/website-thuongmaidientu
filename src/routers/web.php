@@ -23,3 +23,4 @@ $router->get("/product/detail/{id}", "ProductController@detail");
 
 // giỏ hàng
 $router->get("/cart", "CartController@index");
+$router->post("/cart/add/{id}", "CartController@add");

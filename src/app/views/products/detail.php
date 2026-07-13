@@ -48,7 +48,7 @@
 
         <hr>
 
-        <form action="/cart/add?id=<?= $product['ProductID'] ?>" method="POST">
+        <form action="/cart/add/<?= $product['ProductID'] ?>" method="POST">
 
             <div class="quantity">
                 <label for="quantity">Số lượng:</label>

@@ -33,4 +33,18 @@ class CartController extends BaseController
             ]
         );
     }
+
+    public function add($id)
+    {
+        $user = $_SESSION['user'] ?? null;
+
+        $status = $this->cartService->addCart($user["UserID"], $id, $_POST);
+
+        if ($status["success"]) {
+            $this->redirect("/cart");
+        } else {
+
+            $this->redirect("/cart");
+        }
+    }
 }

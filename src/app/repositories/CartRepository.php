@@ -25,4 +25,28 @@ class CartRepository extends BaseModel
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function createCart($userid)
+    {
+        $sql = "INSERT INTO cart 
+                (UserID)
+                VALUES(?)";
+
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->execute([$userid]);
+
+        return $this->db->lastInsertId();
+    }
+
+    public function addCartItem($data)
+    {
+        $sql = "INSERT INTO cart_detail 
+                (CartID, ProductID, Quantity, Price)
+                VALUES(?, ?, ?, ?)";
+
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([$data["CartID"], $data["ProductID"], $data["Quantity"], $data["Price"]]);
+    }
 }

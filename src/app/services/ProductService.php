@@ -33,4 +33,20 @@ class ProductService
             "message" => "Không tìm thấy sản phẩm"
         ];
     }
+
+    public function getPriceProduct($productid)
+    {
+        $product = $this->productRepository->getPriceProduct($productid);
+
+        $price = $product["Price"];
+
+        if ($product["Discount"] > 0) {
+            $price = $product["Discount"];
+        }
+
+        return [
+            "success" => true,
+            "data" => $price
+        ];
+    }
 }

@@ -45,4 +45,16 @@ class ProductRepository extends BaseModel
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
+
+    public function getPriceProduct($productid)
+    {
+        $sql = "SELECT Price, Discount 
+                FROM product
+                WHERE ProductID = ?";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([$productid]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
 }
