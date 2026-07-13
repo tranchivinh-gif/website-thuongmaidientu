@@ -17,22 +17,22 @@
     ?>
 
     <?php
+    $authService = new AuthService();
+
     $menus = [
-        [
-            'name' => 'Trang chủ',
-            'url'  => '/'
-        ],
-        [
-            'name' => 'Sản phẩm',
-            'url'  => '/products'
-        ],
-        [
-            'name' => 'Giỏ hàng',
-            'url'  => '/cart'
-        ]
+        ['name' => 'Trang chủ', 'url' => '/'],
+        ['name' => 'Sản phẩm', 'url' => '/products'],
     ];
 
     if (isset($_SESSION["user"])) {
+
+        if ($authService->hasRole(4)) {
+            $menus[] = ['name' => 'Quản lý sản phẩm', 'url' => '/manage-products'];
+            $menus[] = ['name' => 'Quản lý đơn hàng', 'url' => '/manage-orders'];
+            $menus[] = ['name' => 'Quản lý nhân viên', 'url' => '/manage-employees'];
+        } else {
+            $menus[] = ['name' => 'Giỏ hàng', 'url' => '/cart'];
+        }
 
         $menus[] = [
             'name' => 'Đăng xuất',

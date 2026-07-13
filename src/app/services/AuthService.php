@@ -24,6 +24,11 @@ class AuthService
         return $user;
     }
 
+    public function hasRole($roleId)
+    {
+        return isset($_SESSION["user"]) && $_SESSION["user"]["RoleID"] == $roleId;
+    }
+
     public function signup($data)
     {
         // xử lý nghiệp vụ ở đây

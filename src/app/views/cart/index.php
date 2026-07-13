@@ -27,13 +27,13 @@
 
             <td>
                 <a href="/product/detail/<?= $product["ProductID"] ?>">
-                    <img src="/img/product_img/<?= $product["Image"] ?>" width="60">
+                    <img src="/public/img/products/<?= $product["Image"] ?>" width="60">
                 </a>
             </td>
 
             <td>
                 <a href="/shop/detail/<?= $product["ShopID"] ?>">
-                    <img src="/img/product_img/<?= $product["Image"] ?>" width="60">
+                    <img src="/public/img/users/<?= $product["Image"] ?>" width="60">
                 </a>
             </td>
 
