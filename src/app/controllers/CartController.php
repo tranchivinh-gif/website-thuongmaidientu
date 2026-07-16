@@ -40,11 +40,17 @@ class CartController extends BaseController
 
         $status = $this->cartService->addCart($user["UserID"], $id, $_POST);
 
-        if ($status["success"]) {
-            $this->redirect("/cart");
-        } else {
+        $_SESSION["success"] = $status["message"];
 
-            $this->redirect("/cart");
-        }
+        $this->redirect("/cart");
+    }
+
+    public function delete()
+    {
+        $status = $this->cartService->deleteCartItem($_POST["cartID"], array_keys($_POST["selected"]));
+
+        $_SESSION["success"] = $status["message"];
+
+        $this->redirect("/cart");
     }
 }

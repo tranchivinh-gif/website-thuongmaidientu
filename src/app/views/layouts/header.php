@@ -25,11 +25,11 @@
             <div class="nav">
                 <ul>
                     <?php foreach ($menus as $menu): ?>
-                    <li>
-                        <a href="<?= $menu['url'] ?>">
-                            <?= $menu['name'] ?>
-                        </a>
-                    </li>
+                        <li>
+                            <a href="<?= $menu['url'] ?>">
+                                <?= $menu['name'] ?>
+                            </a>
+                        </li>
                     <?php endforeach; ?>
                 </ul>
             </div>

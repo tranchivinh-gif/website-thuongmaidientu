@@ -48,34 +48,78 @@ class CartService
         ];
     }
 
-    public function addCart($userId, $id, $data)
+    public function addCart($userId, $productid, $data)
     {
         $status = $this->getCart($userId);
+        $price = $this->productService->getPriceProduct($productid)["data"];
 
         if (!$status["success"]) {
+            // Chưa có giỏ hàng
             $cartid = $this->createCart($userId)["cartid"];
-            var_dump($cartid);
+
+            $status1 = $this->cartRepository->addCartItem([
+                "CartID" => $cartid,
+                "ProductID" => $productid,
+                "Quantity" => $data["quantity"],
+                "Price" => $price
+            ]);
         } else {
+            // Đã có giỏ hàng
             $cartid = $status["data"]["CartID"];
+
+            if ($this->cartRepository->getProductIdInCartDetail($cartid, $productid)) {
+                $status1 = $this->cartRepository->updateQuantityOfProduct(
+                    $cartid,
+                    $productid,
+                    $data["quantity"]
+                );
+            } else {
+                $status1 = $this->cartRepository->addCartItem([
+                    "CartID" => $cartid,
+                    "ProductID" => $productid,
+                    "Quantity" => $data["quantity"],
+                    "Price" => $price
+                ]);
+            }
         }
 
-        $status1 = $this->cartRepository->addCartItem([
-            "CartID" => $cartid,
-            "ProductID" => $id,
-            "Quantity" => $data["quantity"],
-            "Price" =>  $this->productService->getPriceProduct($id)["data"]
-        ]);
+        return [
+            "success" => $status1,
+            "message" => $status1 ? "Thêm thành công" : "Thêm thất bại"
+        ];
+    }
 
-        if ($status1) {
-            return [
-                "success" => true,
-                "message" => "Thêm thành công"
-            ];
-        } else {
+    public function deleteCartItem($cartid, $productIds)
+    {
+        if (!$this->cartRepository->deleteCartItem($cartid, $productIds)) {
             return [
                 "success" => false,
-                "message" => "Thêm thất bại"
+                "message" => "Xóa thất bại"
             ];
         }
+
+        if (!$this->hasCartItems($cartid)) {
+            if (!$this->deleteCart($cartid)) {
+                return [
+                    "success" => false,
+                    "message" => "Xóa thất bại"
+                ];
+            }
+        }
+
+        return [
+            "success" => true,
+            "message" => "Xóa thành công"
+        ];
+    }
+
+    public function hasCartItems($cartid)
+    {
+        return $this->cartRepository->hasCartItems($cartid);
+    }
+
+    public function deleteCart($cartid)
+    {
+        return $this->cartRepository->deleteCart($cartid);
     }
 }

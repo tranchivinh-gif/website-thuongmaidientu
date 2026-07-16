@@ -1,6 +1,7 @@
 <?php if (!empty($cart)): ?>
 
 <form method="POST" action="/cart">
+    <input type="hidden" name="cartID" value="<?= $cart[0]["CartID"] ?>">
     <table class="product-manager">
         <tr>
             <td>Chọn</td>
@@ -46,12 +47,12 @@
             </td>
 
             <td>
-                <input type="text" value="<?= number_format($product["Price"]) ?> VNĐ" readonly>
+                <input type="text" value="<?= number_format($product["Discount"]) ?> VNĐ" readonly>
             </td>
 
             <td>
-                <input type="hidden" id="price_<?= $product["ProductID"] ?>" data-price="<?= $product["Price"] ?>"
-                    name="price[<?= $product["ProductID"] ?>]" value="<?= $product["Price"] ?>">
+                <input type="hidden" id="price_<?= $product["ProductID"] ?>" data-price="<?= $product["Discount"] ?>"
+                    name="price[<?= $product["ProductID"] ?>]" value="<?= $product["Discount"] ?>">
             </td>
 
         </tr>
@@ -91,7 +92,7 @@
                     Đặt hàng
                 </button>
 
-                <button type="submit" name="btndelete" class="btn btn-danger">
+                <button type="submit" name="btndelete" formaction="/cart/delete" class="btn btn-danger">
                     Xóa
                 </button>
             </td>
