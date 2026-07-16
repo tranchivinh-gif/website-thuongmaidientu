@@ -19,6 +19,7 @@ class MenuHelper
                 $menus[] = ['name' => 'Quản lý sản phẩm', 'url' => '/manage-products'];
                 $menus[] = ['name' => 'Quản lý đơn hàng', 'url' => '/manage-orders'];
             } else {
+                $menus[] = ['name' => 'Đơn hàng của tôi', 'url' => '/my-orders'];
                 $menus[] = ['name' => 'Giỏ hàng', 'url' => '/cart'];
             }
 

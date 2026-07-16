@@ -25,3 +25,7 @@ $router->get("/product/detail/{id}", "ProductController@detail");
 $router->get("/cart", "CartController@index");
 $router->post("/cart/add/{id}", "CartController@add");
 $router->post("/cart/delete", "CartController@delete");
+
+// đơn hàng
+$router->get("/my-orders", "OrderController@index");
+$router->post("/orders/place", "OrderController@add");
