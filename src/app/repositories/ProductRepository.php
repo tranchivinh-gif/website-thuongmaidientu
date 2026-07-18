@@ -57,4 +57,50 @@ class ProductRepository extends BaseModel
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
+
+    public function getPriceProducts($productIds)
+    {
+        $placeholders = implode(',', array_fill(0, count($productIds), '?'));
+
+        $sql = "SELECT ProductID, Price, Discount
+            FROM product
+            WHERE ProductID IN ($placeholders)";
+
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->execute($productIds);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function updateQuantityOfProduct($items)
+    {
+        $cases = [];
+        $caseParams = [];
+
+        $productIds = [];
+        $inParams = [];
+
+        foreach ($items as $item) {
+            $cases[] = "WHEN ? THEN Stock - ?";
+
+            $caseParams[] = $item["ProductID"];
+            $caseParams[] = $item["Quantity"];
+
+            $productIds[] = "?";
+            $inParams[] = $item["ProductID"];
+        }
+
+        $sql = "
+        UPDATE product
+        SET Stock = CASE ProductID
+            " . implode(" ", $cases) . "
+        END
+        WHERE ProductID IN (" . implode(",", $productIds) . ")
+    ";
+
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute(array_merge($caseParams, $inParams));
+    }
 }

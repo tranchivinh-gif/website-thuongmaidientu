@@ -18,7 +18,8 @@ class OrderRepository extends BaseModel
     {
         $placeholders = implode(',', array_fill(0, count($orderids), '?'));
 
-        $sql = "SELECT od.*, p.ProductName, p.Image FROM `order_detail` od
+        $sql = "SELECT od.*, p.ProductName, p.Image
+                FROM `order_detail` od
                 JOIN product p 
                 ON p.ProductID = od.ProductID
                 WHERE od.OrderID IN ($placeholders) AND od.Status NOT IN ('completed')";
@@ -30,16 +31,29 @@ class OrderRepository extends BaseModel
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // public function createOrder($userid, $data)
-    // {
-    //     $sql = "INSERT INTO `order` 
-    //             (UserID, OrderDate, Total, Status, ShippingAddress, Note)
-    //             VALUES(?, ?, ?, ?, ?, ?)";
+    public function createNewOrder($userid, $data)
+    {
+        $sql = "INSERT INTO `order`
+            (UserID, OrderDate, Total, ShippingAddress, Note)
+            VALUES (?, ?, ?, ?, ?)";
 
-    //     $stmt = $this->db->prepare($sql);
+        $stmt = $this->db->prepare($sql);
 
-    //     $stmt->execute([$userid]);
+        if ($stmt->execute([$userid, $data["OrderDate"], $data["Total"], $data["ShippingAddress"], $data["Note"]])) {
+            return $this->db->lastInsertId();
+        }
 
-    //     return $this->db->lastInsertId();
-    // }
+        return false;
+    }
+
+    public function addItemToOrderDetail($orderid, $item)
+    {
+        $sql = "INSERT INTO `order_detail`
+            (OrderID, ProductID, Quantity, UnitPrice, Discount)
+            VALUES (?, ?, ?, ?, ?)";
+
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([$orderid, $item["ProductID"], $item["Quantity"], $item["UnitPrice"], $item["Discount"]]);
+    }
 }

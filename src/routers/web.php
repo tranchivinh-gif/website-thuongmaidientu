@@ -8,6 +8,10 @@ $router->get('/logout', 'HomeController@logout');
 $router->post('/login', 'AuthController@handleLogin', ['GuestMiddleware']);
 $router->get('/login', 'AuthController@login', ['GuestMiddleware']);
 
+// tài khoản
+$router->get("/my-account", "UserController@index", ["AuthMiddleware"]);
+$router->post("/my-account/update", "UserController@update", ["AuthMiddleware"]);
+
 // đăng ký
 $router->post('/signup', 'AuthController@handleSignup', ['GuestMiddleware']);
 $router->get('/signup', 'AuthController@signup', ['GuestMiddleware']);
@@ -28,4 +32,4 @@ $router->post("/cart/delete", "CartController@delete");
 
 // đơn hàng
 $router->get("/my-orders", "OrderController@index");
-$router->post("/orders/place", "OrderController@add");
+$router->post("/orders/place", "OrderController@addOrder");

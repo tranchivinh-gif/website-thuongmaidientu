@@ -21,6 +21,7 @@ class MenuHelper
             } else {
                 $menus[] = ['name' => 'Đơn hàng của tôi', 'url' => '/my-orders'];
                 $menus[] = ['name' => 'Giỏ hàng', 'url' => '/cart'];
+                $menus[] = ['name' => 'Tài khoản của tôi', 'url' => '/my-account'];
             }
 
             $menus[] = [

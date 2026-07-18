@@ -49,4 +49,19 @@ class ProductService
             "data" => $price
         ];
     }
+
+    public function getPriceProducts($productIds)
+    {
+        $products = $this->productRepository->getPriceProducts($productIds);
+
+        return [
+            "success" => true,
+            "data" => $products
+        ];
+    }
+
+    public function updateQuantityOfProduct($items)
+    {
+        return $this->productRepository->updateQuantityOfProduct($items);
+    }
 }

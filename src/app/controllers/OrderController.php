@@ -34,8 +34,18 @@ class OrderController extends BaseController
         );
     }
 
-    public function add()
+    public function addOrder()
     {
-        $user = $_SESSION['user'] ?? null;
+        $user = $_SESSION["user"] ?? null;
+
+        $result = $this->orderService->createNewOrder($user["UserID"], $user["Address"], $_POST);
+
+        if ($result["success"]) {
+            $_SESSION["success"] = "Đặt hàng thành công.";
+        } else {
+            $_SESSION["error"] = $result["message"];
+        }
+
+        $this->redirect("/my-orders");
     }
 }

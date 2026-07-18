@@ -122,4 +122,19 @@ class CartService
     {
         return $this->cartRepository->deleteCart($cartid);
     }
+
+    public function removeCartItems($cartid, $productIds)
+    {
+        if (!$this->cartRepository->deleteCartItem($cartid, $productIds)) {
+            return false;
+        }
+
+        if (!$this->hasCartItems($cartid)) {
+            if (!$this->deleteCart($cartid)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
 }
