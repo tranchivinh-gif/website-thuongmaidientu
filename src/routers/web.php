@@ -84,6 +84,17 @@ $router->get(
 );
 
 $router->post(
+    '/manage-products/delete/{productid}',
+    'ProductController@delete',
+    [
+        [
+            "class" => "AuthMiddleware",
+            "roles" => [2, 4]
+        ]
+    ]
+);
+
+$router->post(
     '/manage-products/edit/{productid}',
     'ProductController@edit',
     [

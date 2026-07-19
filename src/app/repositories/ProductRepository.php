@@ -188,4 +188,26 @@ class ProductRepository extends BaseModel
             $data["ProductID"]
         ]);
     }
+
+    public function getImageByProductID($productid)
+    {
+        $sql = "SELECT Image FROM product
+                WHERE ProductID = ?";
+
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->execute([$productid]);
+
+        return $stmt->fetchColumn();
+    }
+
+    public function deleteProduct($productid)
+    {
+        $sql = "DELETE FROM product
+                WHERE ProductID = ?";
+
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([$productid]);
+    }
 }

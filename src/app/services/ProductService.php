@@ -154,4 +154,22 @@ class ProductService
                 : "Sửa sản phẩm thất bại."
         ];
     }
+
+    public function deleteProduct($productid)
+    {
+        $oldImage = $this->productRepository->getImageByProductID($productid);
+
+        if ($oldImage) {
+            UploadHelper::deleteImage($oldImage, "products");
+        }
+
+        $status = $this->productRepository->deleteProduct($productid);
+
+        return [
+            "success" => $status,
+            "message" => $status
+                ? "Xóa sản phẩm thành công."
+                : "Xóa sản phẩm thất bại."
+        ];
+    }
 }

@@ -138,8 +138,7 @@ class ProductController extends BaseController
 
         if (!$result["success"]) {
             $_SESSION["message"] = $result["message"];
-            header("Location: /manage-products");
-            exit;
+            $this->redirect("/manage-products");
         }
 
         $this->view(
@@ -172,10 +171,18 @@ class ProductController extends BaseController
         $_SESSION["message"] = $result["message"];
 
         if ($result["success"]) {
-            header("Location: /manage-products");
+            $this->redirect("/manage-products");
         } else {
-            header("Location: /manage-products/edit/$productid");
+            $this->redirect("/manage-products/edit/$productid");
         }
-        exit;
+    }
+
+    public function delete($productid)
+    {
+        $result = $this->productService->deleteProduct($productid);
+
+        $_SESSION["message"] = $result["message"];
+
+        $this->redirect("/manage-products");
     }
 }

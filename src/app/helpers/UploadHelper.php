@@ -39,4 +39,19 @@ class UploadHelper
 
         return $fileName;
     }
+
+    public static function deleteImage($image, $folder)
+    {
+        if (empty($image)) {
+            return false;
+        }
+
+        $filePath = __DIR__ . "/../../public/img/$folder/" . $image;
+
+        if (file_exists($filePath)) {
+            return unlink($filePath);
+        }
+
+        return false;
+    }
 }
