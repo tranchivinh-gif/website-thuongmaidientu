@@ -3,10 +3,12 @@
 class ProductService
 {
     private $productRepository;
+    private $shopService;
 
     public function __construct()
     {
         $this->productRepository = new ProductRepository();
+        $this->shopService = new ShopService();
     }
 
     public function getAllProducts()
@@ -63,5 +65,23 @@ class ProductService
     public function updateQuantityOfProduct($items)
     {
         return $this->productRepository->updateQuantityOfProduct($items);
+    }
+
+    public function getProductsOfOwner($userid, $roleid)
+    {
+        $shopid = $this->shopService->getShopIdByUserId($userid, $roleid);
+
+        if ($shopid) {
+            return [
+                "success" => true,
+                "data" => $this->productRepository->getProductsToManage($shopid)
+            ];
+        } else {
+            return [
+                "success" => false,
+                "data" => [],
+                "message" => "Không tìm thấy cửa hàng"
+            ];
+        }
     }
 }

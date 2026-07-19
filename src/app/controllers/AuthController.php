@@ -19,6 +19,7 @@ class AuthController extends BaseController
         if ($user) {
             $_SESSION["user"] = $user;
             $_SESSION["success"] = "Đăng nhập thành công";
+
             $this->redirect("/");
         } else {
             $this->view(

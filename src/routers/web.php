@@ -9,8 +9,27 @@ $router->post('/login', 'AuthController@handleLogin', ['GuestMiddleware']);
 $router->get('/login', 'AuthController@login', ['GuestMiddleware']);
 
 // tài khoản
-$router->get("/my-account", "UserController@index", ["AuthMiddleware"]);
-$router->post("/my-account/update", "UserController@update", ["AuthMiddleware"]);
+$router->get(
+    "/my-account",
+    "UserController@index",
+    [
+        [
+            "class" => "AuthMiddleware",
+            "roles" => [3]
+        ]
+    ]
+);
+
+$router->post(
+    "/my-account/update",
+    "UserController@update",
+    [
+        [
+            "class" => "AuthMiddleware",
+            "roles" => [3]
+        ]
+    ]
+);
 
 // đăng ký
 $router->post('/signup', 'AuthController@handleSignup', ['GuestMiddleware']);
@@ -19,6 +38,18 @@ $router->get('/signup', 'AuthController@signup', ['GuestMiddleware']);
 // sản phẩm
 $router->get('/products', 'ProductController@index');
 
+// quản lý sản phẩm
+$router->get(
+    '/manage-products',
+    'ProductController@manageProducts',
+    [
+        [
+            "class" => "AuthMiddleware",
+            "roles" => [2, 4]
+        ]
+    ]
+);
+
 // tìm kiếm sản phẩm
 $router->get('/search', 'ProductController@search');
 
@@ -26,10 +57,58 @@ $router->get('/search', 'ProductController@search');
 $router->get("/product/detail/{id}", "ProductController@detail");
 
 // giỏ hàng
-$router->get("/cart", "CartController@index");
-$router->post("/cart/add/{id}", "CartController@add");
-$router->post("/cart/delete", "CartController@delete");
+$router->get(
+    "/cart",
+    "CartController@index",
+    [
+        [
+            "class" => "AuthMiddleware",
+            "roles" => [3]
+        ]
+    ]
+);
+
+$router->post(
+    "/cart/add/{id}",
+    "CartController@add",
+    [
+        [
+            "class" => "AuthMiddleware",
+            "roles" => [3]
+        ]
+    ]
+);
+
+$router->post(
+    "/cart/delete",
+    "CartController@delete",
+    [
+        [
+            "class" => "AuthMiddleware",
+            "roles" => [3]
+        ]
+    ]
+);
 
 // đơn hàng
-$router->get("/my-orders", "OrderController@index");
-$router->post("/orders/place", "OrderController@addOrder");
+$router->get(
+    "/my-orders",
+    "OrderController@index",
+    [
+        [
+            "class" => "AuthMiddleware",
+            "roles" => [3]
+        ]
+    ]
+);
+
+$router->post(
+    "/orders/place",
+    "OrderController@addOrder",
+    [
+        [
+            "class" => "AuthMiddleware",
+            "roles" => [3]
+        ]
+    ]
+);

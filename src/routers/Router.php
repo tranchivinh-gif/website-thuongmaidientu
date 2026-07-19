@@ -36,8 +36,13 @@ class Router
 
                 [$controller, $action] = explode('@', $route['action']);
 
-                foreach ($route['middleware'] as $middleware) {
-                    (new $middleware())->handle();
+                foreach ($route["middleware"] as $middleware) {
+
+                    if (is_string($middleware)) {
+                        (new $middleware())->handle();
+                    } else {
+                        (new $middleware["class"])->handle($middleware["roles"] ?? []);
+                    }
                 }
 
                 $controller = new $controller();

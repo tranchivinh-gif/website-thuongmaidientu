@@ -47,4 +47,31 @@ class ProductController extends BaseController
             $this->redirect("/products");
         }
     }
+
+    public function manageProducts()
+    {
+        $user = $_SESSION["user"];
+
+        $products = $this->productService->getProductsOfOwner($user["UserID"], $user["RoleID"]);
+
+        if (!$products["success"]) {
+            $this->view(
+                "products/manage.php",
+                [
+                    "user" => $user,
+                    "products" => [],
+                    "error" => $products["message"]
+                ]
+            );
+            return;
+        }
+
+        $this->view(
+            "products/manage.php",
+            [
+                "user" => $user,
+                "products" => $products["data"]
+            ]
+        );
+    }
 }
