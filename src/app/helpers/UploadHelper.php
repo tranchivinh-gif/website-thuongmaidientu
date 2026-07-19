@@ -32,7 +32,7 @@ class UploadHelper
             $oldImage &&
             file_exists($uploadDir . $oldImage)
         ) {
-            $oldFile = $uploadDir . $oldImage;
+            // $oldFile = $uploadDir . $oldImage;
 
             unlink($uploadDir . $oldImage);
         }

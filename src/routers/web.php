@@ -50,6 +50,50 @@ $router->get(
     ]
 );
 
+$router->get(
+    '/manage-products/add',
+    'ProductController@formAdd',
+    [
+        [
+            "class" => "AuthMiddleware",
+            "roles" => [2, 4]
+        ]
+    ]
+);
+
+$router->post(
+    '/manage-products/add',
+    'ProductController@add',
+    [
+        [
+            "class" => "AuthMiddleware",
+            "roles" => [2, 4]
+        ]
+    ]
+);
+
+$router->get(
+    '/manage-products/edit/{productid}',
+    'ProductController@formEdit',
+    [
+        [
+            "class" => "AuthMiddleware",
+            "roles" => [2, 4]
+        ]
+    ]
+);
+
+$router->post(
+    '/manage-products/edit/{productid}',
+    'ProductController@edit',
+    [
+        [
+            "class" => "AuthMiddleware",
+            "roles" => [2, 4]
+        ]
+    ]
+);
+
 // tìm kiếm sản phẩm
 $router->get('/search', 'ProductController@search');
 

@@ -115,4 +115,77 @@ class ProductRepository extends BaseModel
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function addProduct($data)
+    {
+        $sql = "INSERT INTO product
+            (
+                CategoryID,
+                ShopID,
+                ProductName,
+                Price,
+                Discount,
+                Description,
+                Image,
+                Stock,
+                Status
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([
+            $data["categoryId"],
+            $data["shopId"],
+            $data["productName"],
+            $data["price"],
+            $data["discount"],
+            $data["description"],
+            $data["image"],
+            $data["stock"],
+            $data["status"]
+        ]);
+    }
+
+    public function getProductDetailForEdit($productid)
+    {
+        $sql = "SELECT *
+            FROM product 
+            WHERE ProductID = ?";
+
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->execute([$productid]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function editProduct($data)
+    {
+        $sql = "UPDATE product
+                SET
+                    CategoryID = ?,
+                    ProductName = ?,
+                    Price = ?,
+                    Discount = ?,
+                    Description = ?,
+                    Image = ?,
+                    Stock = ?,
+                    Status = ?
+                WHERE ProductID = ?";
+
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([
+            $data["CategoryID"],
+            $data["ProductName"],
+            $data["Price"],
+            $data["Discount"],
+            $data["Description"],
+            $data["Image"],
+            $data["Stock"],
+            $data["Status"],
+            $data["ProductID"]
+        ]);
+    }
 }

@@ -1,3 +1,9 @@
+<?php if (!empty($message)): ?>
+    <script>
+        alert("<?= htmlspecialchars($message) ?>");
+    </script>
+<?php endif; ?>
+
 <?php if (!empty($error)): ?>
 
     <p><?= htmlspecialchars($error) ?></p>

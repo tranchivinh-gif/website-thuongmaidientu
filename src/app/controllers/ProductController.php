@@ -3,10 +3,12 @@
 class ProductController extends BaseController
 {
     private $productService;
+    private $categoryService;
 
     public function __construct()
     {
         $this->productService = new ProductService();
+        $this->categoryService = new CategoryService();
     }
 
     public function index()
@@ -54,6 +56,10 @@ class ProductController extends BaseController
 
         $products = $this->productService->getProductsOfOwner($user["UserID"], $user["RoleID"]);
 
+        $message = $_SESSION["message"] ?? null;
+
+        unset($_SESSION["message"]);
+
         if (!$products["success"]) {
             $this->view(
                 "products/manage.php",
@@ -70,8 +76,106 @@ class ProductController extends BaseController
             "products/manage.php",
             [
                 "user" => $user,
-                "products" => $products["data"]
+                "products" => $products["data"],
+                "message" => $message
             ]
         );
+    }
+
+    public function formAdd()
+    {
+        $user = $_SESSION["user"];
+
+        $message = $_SESSION["message"] ?? null;
+
+        unset($_SESSION["message"]);
+
+        $this->view(
+            "products/add.php",
+            [
+                "categories" => $this->categoryService->getAllCategories(),
+                "user" => $user,
+                "message" => $message
+            ]
+        );
+    }
+
+    public function add()
+    {
+        $user = $_SESSION["user"];
+
+        $data = [
+            "categoryId"  => $_POST["categoryId"],
+            "productName" => $_POST["productName"],
+            "price"       => $_POST["price"],
+            "discount"    => $_POST["discount"],
+            "description" => $_POST["description"],
+            "image"       => $_FILES["image"],
+            "stock"       => $_POST["stock"],
+            "status"      => $_POST["status"]
+        ];
+
+        $status = $this->productService->addProduct(
+            $user["UserID"],
+            $user["RoleID"],
+            $data
+        );
+
+        $_SESSION["message"] = $status["message"];
+
+        if (!$status["success"]) {
+            $this->redirect("/manage-products/add");
+        }
+
+        $this->redirect("/manage-products");
+    }
+
+    public function formEdit($productid)
+    {
+        $user = $_SESSION["user"];
+
+        $result = $this->productService->getProductDetailForEdit($productid);
+
+        if (!$result["success"]) {
+            $_SESSION["message"] = $result["message"];
+            header("Location: /manage-products");
+            exit;
+        }
+
+        $this->view(
+            "products/edit.php",
+            [
+                "user" => $user,
+                "categories" => $this->categoryService->getAllCategories(),
+                "productdetail" => $result["data"]
+            ]
+        );
+    }
+
+    public function edit($productid)
+    {
+        $data = [
+            "ProductID" => $productid,
+            "CategoryID" => $_POST["categoryid"],
+            "ProductName" => $_POST["productname"],
+            "Price" => $_POST["price"],
+            "Discount" => $_POST["discount"],
+            "Description" => $_POST["description"],
+            "Image" => $_FILES["image"],
+            "OldImage" => $_POST["oldimage"],
+            "Stock" => $_POST["stock"],
+            "Status" => $_POST["status"]
+        ];
+
+        $result = $this->productService->editProduct($data);
+
+        $_SESSION["message"] = $result["message"];
+
+        if ($result["success"]) {
+            header("Location: /manage-products");
+        } else {
+            header("Location: /manage-products/edit/$productid");
+        }
+        exit;
     }
 }

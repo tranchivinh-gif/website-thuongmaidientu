@@ -84,4 +84,74 @@ class ProductService
             ];
         }
     }
+
+    public function addProduct($userId, $roleId, $data)
+    {
+        $shopId = $this->shopService->getShopIdByUserId($userId, $roleId);
+
+        $data["shopId"] = $shopId;
+
+        $data["image"] = UploadHelper::uploadImage(
+            $data["image"],
+            "products"
+        );
+
+        if ($data["image"] === false) {
+            return [
+                "success" => false,
+                "message" => "Upload ảnh thất bại."
+            ];
+        }
+
+        $status = $this->productRepository->addProduct($data);
+
+        return [
+            "success" => $status,
+            "message" => $status
+                ? "Thêm sản phẩm thành công."
+                : "Thêm sản phẩm thất bại."
+        ];
+    }
+
+    public function getProductDetailForEdit($productid)
+    {
+        $productdetail = $this->productRepository->getProductDetailForEdit($productid);
+
+        if ($productdetail) {
+            return [
+                "success" => true,
+                "data" => $productdetail
+            ];
+        }
+
+        return [
+            "success" => false,
+            "message" => "Không tìm thấy sản phẩm"
+        ];
+    }
+
+    public function editProduct($data)
+    {
+        $data["Image"] = UploadHelper::uploadImage(
+            $data["Image"],
+            "products",
+            $data["OldImage"]
+        );
+
+        if ($data["Image"] === false) {
+            return [
+                "success" => false,
+                "message" => "Upload ảnh thất bại."
+            ];
+        }
+
+        $status = $this->productRepository->editProduct($data);
+
+        return [
+            "success" => $status,
+            "message" => $status
+                ? "Sửa sản phẩm thành công."
+                : "Sửa sản phẩm thất bại."
+        ];
+    }
 }
