@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jul 05, 2026 at 03:29 PM
+-- Generation Time: Jul 18, 2026 at 04:48 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -158,7 +158,7 @@ CREATE TABLE `order` (
   `UserID` int(11) DEFAULT NULL,
   `OrderDate` datetime DEFAULT NULL,
   `Total` decimal(18,2) DEFAULT NULL,
-  `Status` varchar(50) DEFAULT NULL,
+  `Status` varchar(50) DEFAULT 'pending',
   `ShippingAddress` varchar(255) DEFAULT NULL,
   `Note` varchar(500) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -174,7 +174,7 @@ CREATE TABLE `order_detail` (
   `ProductID` int(11) NOT NULL,
   `Quantity` int(11) DEFAULT NULL,
   `UnitPrice` decimal(18,2) DEFAULT NULL,
-  `Discount` decimal(5,2) DEFAULT NULL,
+  `Discount` decimal(18,2) DEFAULT NULL,
   `Status` varchar(255) NOT NULL DEFAULT 'pending'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
