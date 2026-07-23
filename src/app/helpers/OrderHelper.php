@@ -2,8 +2,8 @@
 
 class OrderHelper
 {
-    // hàm render nút dựa vào trạng thái của các chi tiết đơn hàng
-    public static function renderOrderDetailAction($status, $orderid, $productid, $quality, $UnitPrice)
+    // Hàm render nút dựa vào trạng thái của các chi tiết đơn hàng
+    public static function renderOrderDetailAction($status, $orderid, $productid, $quality, $unitPrice)
     {
         switch ($status) {
 
@@ -15,7 +15,7 @@ class OrderHelper
 
             case "pending":
                 return '
-            <form method="POST">
+            <form action="/my-orders/change-status/' . $orderid . '" method="POST">
                 <input type="hidden" name="orderid" value="' . $orderid . '">
                 <input type="hidden" name="productid" value="' . $productid . '">
                 <input type="hidden" name="quality" value="' . $quality . '">
@@ -28,7 +28,7 @@ class OrderHelper
 
             case "shipping":
                 return '
-            <form method="POST" style="display:inline">
+            <form action="/my-orders/change-status/' . $orderid . '" method="POST" style="display:inline">
                 <input type="hidden" name="orderid" value="' . $orderid . '">
                 <input type="hidden" name="productid" value="' . $productid . '">
                 <input type="hidden" name="status" value="completed">
@@ -38,7 +38,7 @@ class OrderHelper
                 </button>
             </form>
 
-            <form method="POST" style="display:inline">
+            <form action="/my-orders/change-status/' . $orderid . '" method="POST" style="display:inline">
                 <input type="hidden" name="orderid" value="' . $orderid . '">
                 <input type="hidden" name="productid" value="' . $productid . '">
                 <input type="hidden" name="status" value="return">
@@ -74,6 +74,35 @@ class OrderHelper
 
             default:
                 return "-";
+        }
+    }
+
+    public static function renderOrderDetailStatus($status)
+    {
+        switch ($status) {
+            case "pending":
+                return "Chờ xác nhận";
+
+            case "shipping":
+                return "Đang giao hàng";
+
+            case "return":
+                return "Đang hoàn hàng";
+
+            case "requested":
+                return "Đang duyệt yêu cầu";
+
+            case "unreturn":
+                return "Yêu cầu hoàn hàng bị từ chối";
+
+            case "completed":
+                return "Hoàn thành";
+
+            case "cancel":
+                return "Đã hủy";
+
+            default:
+                return "Không xác định";
         }
     }
 }

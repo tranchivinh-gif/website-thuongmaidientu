@@ -5,13 +5,16 @@ class OrderService
     private $orderRepository;
     private $productService;
     private $cartService;
-
+    private $shopService;
+    private $paymentService;
 
     public function __construct()
     {
         $this->orderRepository = new OrderRepository();
         $this->productService = new ProductService();
         $this->cartService = new CartService();
+        $this->shopService = new ShopService();
+        $this->paymentService = new PaymentService();
     }
 
     public function getUserOrders($userid)
@@ -105,6 +108,31 @@ class OrderService
             ];
         }
 
+        if ($data["paymentMethod"] == "cash") {
+            $paymentdate = null;
+            $statusofpayment = "pending";
+        } else {
+            $paymentdate = $orderData["OrderDate"];
+            $statusofpayment = "completed";
+        }
+
+        $dataOfPayment = [
+            "OrderID" => $orderID,
+            "PaymentMethod" => $data["paymentMethod"],
+            "Amount" => $orderData["Total"],
+            "PaymentDate" => $paymentdate,
+            "Status" => $statusofpayment
+        ];
+
+        $paymentID = $this->paymentService->createNewPayment($dataOfPayment);
+
+        if (!$paymentID) {
+            return [
+                "success" => false,
+                "message" => "Tạo thanh toán thất bại."
+            ];
+        }
+
         $this->productService->updateQuantityOfProduct($updateItems);
 
         $this->cartService->removeCartItems($data["cartID"], $productIds);
@@ -113,6 +141,49 @@ class OrderService
             "success" => true,
             "message" => "Đặt hàng thành công.",
             "data" => $orderID
+        ];
+    }
+
+    public function getOrderDetailsOfShop($userid, $roleid)
+    {
+        $shopid = $this->shopService->getShopIdByUserId($userid, $roleid);
+
+        $orderDetails = $this->orderRepository->getOrderDetailsOfShop($shopid);
+
+        if (!empty($orderDetails)) {
+            return [
+                "success" => true,
+                "data" => $orderDetails
+            ];
+        }
+
+        return [
+            "success" => false,
+            "message" => "Không có đơn hàng nào."
+        ];
+    }
+
+    public function updateStatusOfOrderDetailByManager($orderid, $productid, $status)
+    {
+        $result = $this->orderRepository->updateStatusOfOrderDetailByManager($orderid, $productid, $status);
+
+        return [
+            "success" => $result,
+            "message" => $result
+                ? "Cập nhật trạng thái thành công."
+                : "Cập nhật trạng thái thất bại."
+        ];
+    }
+
+    public function updateStatusOfOrderDetailByByUser($orderid, $productid, $status)
+    {
+        $result = $this->orderRepository->updateStatusOfOrderDetailByByUser($orderid, $productid, $status);
+
+        return [
+            "success" => $result,
+            "message" => $result
+                ? "Cập nhật trạng thái thành công."
+                : "Cập nhật trạng thái thất bại."
         ];
     }
 }

@@ -56,4 +56,55 @@ class OrderRepository extends BaseModel
 
         return $stmt->execute([$orderid, $item["ProductID"], $item["Quantity"], $item["UnitPrice"], $item["Discount"]]);
     }
+
+    public function getOrderDetailsOfShop($shopid)
+    {
+        $sql = "SELECT
+                od.OrderID,
+                od.ProductID,
+                od.Quantity,
+                od.UnitPrice,
+                od.Discount,
+                od.Status,
+                p.ProductName,
+                pm.Status as StatusPayment
+
+            FROM order_detail od
+            JOIN product p ON p.ProductID = od.ProductID
+            LEFT JOIN payment pm ON pm.OrderID = od.OrderID
+            WHERE p.ShopID = ?";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([$shopid]);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function updateStatusOfOrderDetailByManager($orderid, $productid, $status)
+    {
+        $sql = "UPDATE order_detail
+            SET Status = ?
+            WHERE OrderID = ?
+              AND ProductID = ?
+              AND Status NOT IN ('cancel')";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([$status, $orderid, $productid]);
+
+        return $stmt->rowCount() > 0;
+    }
+
+    public function updateStatusOfOrderDetailByByUser($orderid, $productid, $status)
+    {
+        $sql = "UPDATE order_detail
+            SET Status = ?
+            WHERE OrderID = ?
+              AND ProductID = ?
+              AND Status NOT IN ('cancel')";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([$status, $orderid, $productid]);
+
+        return $stmt->rowCount() > 0;
+    }
 }

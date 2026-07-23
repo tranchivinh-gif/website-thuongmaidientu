@@ -105,6 +105,29 @@ $router->post(
     ]
 );
 
+// quản lý đơn hàng
+$router->get(
+    '/manage-orders',
+    'OrderController@manageOrders',
+    [
+        [
+            "class" => "AuthMiddleware",
+            "roles" => [2, 4]
+        ]
+    ]
+);
+
+$router->post(
+    '/manage-orders/change-status/{orderID}',
+    'OrderController@changeStatusByManager',
+    [
+        [
+            "class" => "AuthMiddleware",
+            "roles" => [2, 4]
+        ]
+    ]
+);
+
 // tìm kiếm sản phẩm
 $router->get('/search', 'ProductController@search');
 
@@ -160,6 +183,17 @@ $router->get(
 $router->post(
     "/orders/place",
     "OrderController@addOrder",
+    [
+        [
+            "class" => "AuthMiddleware",
+            "roles" => [3]
+        ]
+    ]
+);
+
+$router->post(
+    "/my-orders/change-status/{orderID}",
+    "OrderController@updateStatusOfOrderDetailByByUser",
     [
         [
             "class" => "AuthMiddleware",

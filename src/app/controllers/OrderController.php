@@ -15,11 +15,15 @@ class OrderController extends BaseController
 
         $userorderdetails = $this->orderService->getUserOrderDetails($user["UserID"]);
 
+        $message = $_SESSION["message"] ?? "";
+        unset($_SESSION["message"]);
+
         if ($userorderdetails["success"]) {
             return $this->view(
                 "order/index.php",
                 [
                     "user" => $user,
+                    "messageUpdate" => $message,
                     "userorderdetails" => $userorderdetails["data"]
                 ]
             );
@@ -45,6 +49,44 @@ class OrderController extends BaseController
         } else {
             $_SESSION["error"] = $result["message"];
         }
+
+        $this->redirect("/my-orders");
+    }
+
+
+    public function manageOrders()
+    {
+        $user = $_SESSION["user"] ?? null;
+
+        $result = $this->orderService->getOrderDetailsOfShop(
+            $user["UserID"],
+            $user["RoleID"]
+        );
+
+        $message = $_SESSION["message"] ?? "";
+        unset($_SESSION["message"]);
+
+        $this->view(
+            "order/manage.php",
+            [
+                "userorderdetails" => $result["data"] ?? [],
+                "message" => $result["message"] ?? "",
+                "messageUpdate" => $message,
+                "user" => $user
+            ]
+        );
+    }
+
+    public function changeStatusByManager()
+    {
+        $_SESSION["message"] = $this->orderService->updateStatusOfOrderDetailByManager($_POST["orderid"], $_POST["productid"], $_POST["status"])["message"];
+
+        $this->redirect("/manage-orders");
+    }
+
+    public function updateStatusOfOrderDetailByByUser()
+    {
+        $_SESSION["message"] = $this->orderService->updateStatusOfOrderDetailByByUser($_POST["orderid"], $_POST["productid"], $_POST["status"])["message"];
 
         $this->redirect("/my-orders");
     }

@@ -1,4 +1,9 @@
-<form method="POST">
+    <?php if (!empty($messageUpdate)): ?>
+    <script>
+alert("<?= htmlspecialchars($messageUpdate) ?>");
+    </script>
+    <?php endif; ?>
+
     <table class="product-manager">
         <tr>
             <th>Sản phẩm</th>
@@ -25,7 +30,9 @@
 
             <td><?= number_format($orderdetail["Total"], 0, ',', '.') ?> VNĐ</td>
 
-            <td><?= htmlspecialchars($orderdetail["Status"]) ?></td>
+            <td>
+                <?= OrderHelper::renderOrderDetailStatus($orderdetail["Status"]) ?>
+            </td>
 
             <td>
                 <?=
@@ -49,4 +56,3 @@
         </tr>
         <?php endif; ?>
     </table>
-</form>
