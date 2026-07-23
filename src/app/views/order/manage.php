@@ -25,7 +25,7 @@
     <?php if (!empty($message)): ?>
 
         <tr>
-            <td colspan="6"><?= htmlspecialchars($message) ?></td>
+            <td colspan="8"><?= htmlspecialchars($message) ?></td>
         </tr>
 
     <?php else: ?>

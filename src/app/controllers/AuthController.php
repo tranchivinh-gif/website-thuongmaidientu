@@ -2,6 +2,13 @@
 
 class AuthController extends BaseController
 {
+    private $authService;
+
+    public function __construct()
+    {
+        $this->authService = new AuthService();
+    }
+
     public function login()
     {
         $this->view("auth/login.php");
@@ -9,14 +16,14 @@ class AuthController extends BaseController
 
     public function handleLogin()
     {
-        $authService = new AuthService();
 
-        $user = $authService->login(
+        $user = $this->authService->login(
             $_POST["txtemail"],
             $_POST["txtpassword"]
         );
 
         if ($user) {
+            $this->authService->updateLoginCount($user["UserID"]);
             $_SESSION["user"] = $user;
             $_SESSION["success"] = "Đăng nhập thành công";
 
@@ -36,9 +43,8 @@ class AuthController extends BaseController
 
     public function handleSignup()
     {
-        $authService = new AuthService();
 
-        $status = $authService->signup($_POST);
+        $status = $this->authService->signup($_POST);
 
         if ($status["success"]) {
             $this->view(

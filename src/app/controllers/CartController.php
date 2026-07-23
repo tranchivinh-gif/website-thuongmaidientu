@@ -13,6 +13,9 @@ class CartController extends BaseController
     {
         $user = $_SESSION['user'] ?? null;
 
+        $message = $_SESSION["error"] ?? "";
+        unset($_SESSION["error"]);
+
         $cart = $this->cartService->getCartDetail($user["UserID"]);
 
         if (!$cart["success"]) {
@@ -29,7 +32,8 @@ class CartController extends BaseController
             "cart/index.php",
             [
                 "user" => $user,
-                "cart" => $cart["data"]
+                "cart" => $cart["data"],
+                "error" => $message
             ]
         );
     }

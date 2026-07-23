@@ -47,6 +47,11 @@ class OrderController extends BaseController
             $this->redirect("/my-account");
         }
 
+        if (empty($_POST["selected"])) {
+            $_SESSION["error"] = "Vui lòng chọn ít nhất một sản phẩm để đặt hàng.";
+            $this->redirect("/cart");
+        }
+
         $result = $this->orderService->createNewOrder($user["UserID"], $user["Address"], $_POST);
 
         if ($result["success"]) {

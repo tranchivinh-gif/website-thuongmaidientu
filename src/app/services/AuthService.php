@@ -24,6 +24,11 @@ class AuthService
         return $user;
     }
 
+    public function updateLoginCount($userid)
+    {
+        $this->userRepository->updateLoginCount($userid);
+    }
+
     public function signup($data)
     {
         // xử lý nghiệp vụ ở đây

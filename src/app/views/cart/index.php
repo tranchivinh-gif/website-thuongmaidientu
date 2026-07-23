@@ -1,6 +1,12 @@
+<?php if (!empty($error)): ?>
+    <script>
+        alert("<?= htmlspecialchars($error) ?>");
+    </script>
+<?php endif; ?>
+
 <?php if (!empty($cart)): ?>
 
-    <form method="POST" action="/orders/place">
+    <form method="POST" action="/orders/place" onsubmit="return kiemTraTatCaSoLuong()">
         <input type="hidden" name="cartID" value="<?= $cart[0]["CartID"] ?>">
         <table class="product-manager">
             <tr>
