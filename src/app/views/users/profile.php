@@ -2,6 +2,13 @@
 
 /** @var array $user */
 ?>
+
+<?php if (!empty($error)): ?>
+    <script>
+        alert("<?= htmlspecialchars($error) ?>");
+    </script>
+<?php endif; ?>
+
 <div style="display: flex;">
     <form action="/my-account/update" method="POST" enctype="multipart/form-data">
         <table>

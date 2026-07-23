@@ -50,7 +50,6 @@
                     <?= $item["StatusPayment"] == "pending" ? "Chưa thanh toán" : "Đã thanh toán" ?>
                 </td>
 
-
                 <td>
 
                     <?php if ($item["Status"] == "requested"): ?>
@@ -59,6 +58,7 @@
 
                             <input type="hidden" name="orderid" value="<?= $item["OrderID"] ?>">
                             <input type="hidden" name="productid" value="<?= $item["ProductID"] ?>">
+                            <input type="hidden" name="oldStatus" value="<?= $item["Status"] ?>">
 
                             <button type="submit">
                                 Xử lý yêu cầu
@@ -72,6 +72,7 @@
 
                             <input type="hidden" name="orderid" value="<?= $item["OrderID"] ?>">
                             <input type="hidden" name="productid" value="<?= $item["ProductID"] ?>">
+                            <input type="hidden" name="oldStatus" value="<?= $item["Status"] ?>">
 
                             <select name="status" <?= in_array($item["Status"], ["unreturn", "completed"]) ? "disabled" : "" ?>
                                 onchange="if(confirm('Xác nhận đổi trạng thái?')) this.form.submit(); else location.reload();">

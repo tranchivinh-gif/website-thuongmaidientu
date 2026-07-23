@@ -42,6 +42,11 @@ class OrderController extends BaseController
     {
         $user = $_SESSION["user"] ?? null;
 
+        if ($user["Address"] == "" || $user["Phone"] == "") {
+            $_SESSION["error"] = "Cần cập nhật địa chỉ và số điện thoại đầy đủ";
+            $this->redirect("/my-account");
+        }
+
         $result = $this->orderService->createNewOrder($user["UserID"], $user["Address"], $_POST);
 
         if ($result["success"]) {
@@ -79,14 +84,14 @@ class OrderController extends BaseController
 
     public function changeStatusByManager()
     {
-        $_SESSION["message"] = $this->orderService->updateStatusOfOrderDetailByManager($_POST["orderid"], $_POST["productid"], $_POST["status"])["message"];
+        $_SESSION["message"] = $this->orderService->updateStatusOfOrderDetailByManager($_POST["orderid"], $_POST["productid"], $_POST["status"], $_POST["oldStatus"])["message"];
 
         $this->redirect("/manage-orders");
     }
 
     public function updateStatusOfOrderDetailByByUser()
     {
-        $_SESSION["message"] = $this->orderService->updateStatusOfOrderDetailByByUser($_POST["orderid"], $_POST["productid"], $_POST["status"])["message"];
+        $_SESSION["message"] = $this->orderService->updateStatusOfOrderDetailByByUser($_POST["orderid"], $_POST["productid"], $_POST["status"], $_POST["oldStatus"])["message"];
 
         $this->redirect("/my-orders");
     }

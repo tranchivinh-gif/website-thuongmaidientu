@@ -11,20 +11,23 @@ class UserController extends BaseController
 
     public function index()
     {
-        $user = $_SESSION['user'] ?? null;
+        $user = $_SESSION["user"] ?? null;
 
         $result = $this->userService->getUserById($user["UserID"]);
 
+        $error = $_SESSION["error"] ?? "";
+        unset($_SESSION["error"]);
+
         if (!$result["success"]) {
             $_SESSION["error"] = $result["message"];
-
             return $this->redirect("/");
         }
 
         $this->view(
             "users/profile.php",
             [
-                "user" => $user
+                "error" => $error,
+                "user" => $result["data"]
             ]
         );
     }

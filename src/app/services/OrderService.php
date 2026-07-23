@@ -163,27 +163,27 @@ class OrderService
         ];
     }
 
-    public function updateStatusOfOrderDetailByManager($orderid, $productid, $status)
+    public function updateStatusOfOrderDetailByManager($orderid, $productid, $status, $oldstatus)
     {
-        $result = $this->orderRepository->updateStatusOfOrderDetailByManager($orderid, $productid, $status);
+        $result = $this->orderRepository->updateStatusOfOrderDetailByManager($orderid, $productid, $status, $oldstatus);
 
         return [
             "success" => $result,
             "message" => $result
                 ? "Cập nhật trạng thái thành công."
-                : "Cập nhật trạng thái thất bại."
+                : OrderHelper::renderUpdateStatusFailedMessage($oldstatus, 4)
         ];
     }
 
-    public function updateStatusOfOrderDetailByByUser($orderid, $productid, $status)
+    public function updateStatusOfOrderDetailByByUser($orderid, $productid, $status, $oldstatus)
     {
-        $result = $this->orderRepository->updateStatusOfOrderDetailByByUser($orderid, $productid, $status);
+        $result = $this->orderRepository->updateStatusOfOrderDetailByByUser($orderid, $productid, $status, $oldstatus);
 
         return [
             "success" => $result,
             "message" => $result
                 ? "Cập nhật trạng thái thành công."
-                : "Cập nhật trạng thái thất bại."
+                : OrderHelper::renderUpdateStatusFailedMessage($oldstatus, 3)
         ];
     }
 }

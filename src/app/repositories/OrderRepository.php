@@ -22,7 +22,7 @@ class OrderRepository extends BaseModel
                 FROM `order_detail` od
                 JOIN product p 
                 ON p.ProductID = od.ProductID
-                WHERE od.OrderID IN ($placeholders) AND od.Status NOT IN ('completed')";
+                WHERE od.OrderID IN ($placeholders) AND od.Status NOT IN ('completed', 'cancel')";
 
         $stmt = $this->db->prepare($sql);
 
@@ -80,30 +80,30 @@ class OrderRepository extends BaseModel
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function updateStatusOfOrderDetailByManager($orderid, $productid, $status)
+    public function updateStatusOfOrderDetailByManager($orderid, $productid, $status, $oldstatus)
     {
         $sql = "UPDATE order_detail
             SET Status = ?
             WHERE OrderID = ?
               AND ProductID = ?
-              AND Status NOT IN ('cancel')";
+              AND Status = ?";
 
         $stmt = $this->db->prepare($sql);
-        $stmt->execute([$status, $orderid, $productid]);
+        $stmt->execute([$status, $orderid, $productid, $oldstatus]);
 
         return $stmt->rowCount() > 0;
     }
 
-    public function updateStatusOfOrderDetailByByUser($orderid, $productid, $status)
+    public function updateStatusOfOrderDetailByByUser($orderid, $productid, $status, $oldstatus)
     {
         $sql = "UPDATE order_detail
             SET Status = ?
             WHERE OrderID = ?
               AND ProductID = ?
-              AND Status NOT IN ('cancel')";
+              AND Status = ?";
 
         $stmt = $this->db->prepare($sql);
-        $stmt->execute([$status, $orderid, $productid]);
+        $stmt->execute([$status, $orderid, $productid, $oldstatus]);
 
         return $stmt->rowCount() > 0;
     }
