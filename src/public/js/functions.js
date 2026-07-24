@@ -124,3 +124,16 @@ function tinhTongTien() {
     document.getElementById("total_price").value =
         total.toLocaleString("vi-VN") + " VNĐ";
 }
+
+function kiemTraTatCaSoLuong() {
+    var inputs = document.querySelectorAll('input[id^="quantity_"]');
+
+    for (var i = 0; i < inputs.length; i++) {
+        if (!kiemTraSoLuong(inputs[i])) {
+            inputs[i].focus();
+            return false;
+        }
+    }
+
+    return true;
+}

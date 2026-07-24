@@ -13,6 +13,17 @@ class UserRepository extends BaseModel
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
+    public function updateLoginCount($userid)
+    {
+        $sql = "UPDATE user SET LoginCount = LoginCount + 1 WHERE UserID = ?";
+
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->execute([$userid]);
+
+        return $stmt->rowCount() > 0;
+    }
+
     public function addUser($data)
     {
         $sql = "

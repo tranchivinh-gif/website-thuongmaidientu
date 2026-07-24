@@ -4,15 +4,14 @@
 ?>
 
 <?php if (!empty($messageUpdate)): ?>
-    <script>
-        alert("<?= htmlspecialchars($messageUpdate) ?>");
-    </script>
+<script>
+alert("<?= htmlspecialchars($messageUpdate) ?>");
+</script>
 <?php endif; ?>
 
 
 <table class="product-manager">
     <tr>
-        <th>Mã đơn</th>
         <th>Sản phẩm</th>
         <th>Số lượng</th>
         <th>Đơn giá</th>
@@ -24,96 +23,94 @@
 
     <?php if (!empty($message)): ?>
 
-        <tr>
-            <td colspan="6"><?= htmlspecialchars($message) ?></td>
-        </tr>
+    <tr>
+        <td colspan="8"><?= htmlspecialchars($message) ?></td>
+    </tr>
 
     <?php else: ?>
 
-        <?php foreach ($userorderdetails as $item): ?>
+    <?php foreach ($userorderdetails as $item): ?>
 
-            <tr>
+    <tr>
+        <td><?= htmlspecialchars($item["ProductName"]) ?></td>
 
-                <td><?= $item["OrderID"] ?></td>
+        <td><?= $item["Quantity"] ?></td>
 
-                <td><?= htmlspecialchars($item["ProductName"]) ?></td>
+        <td><?= number_format($item["UnitPrice"], 0, ",", ".") ?> VNĐ</td>
 
-                <td><?= $item["Quantity"] ?></td>
+        <td><?= number_format($item["Discount"], 0, ",", ".") ?> VNĐ</td>
 
-                <td><?= number_format($item["UnitPrice"], 0, ",", ".") ?> VNĐ</td>
+        <td><?= number_format($item["Quantity"] * $item["Discount"], 0, ",", ".") ?> VNĐ</td>
 
-                <td><?= number_format($item["Discount"], 0, ",", ".") ?> VNĐ</td>
+        <td>
+            <?= $item["StatusPayment"] == "pending" ? "Chưa thanh toán" : "Đã thanh toán" ?>
+        </td>
 
-                <td><?= number_format($item["Quantity"] * $item["Discount"], 0, ",", ".") ?> VNĐ</td>
+        <td>
 
-                <td>
-                    <?= $item["StatusPayment"] == "pending" ? "Chưa thanh toán" : "Đã thanh toán" ?>
-                </td>
+            <?php if ($item["Status"] == "requested"): ?>
 
-                <td>
+            <form action="/handle-request" method="POST">
 
-                    <?php if ($item["Status"] == "requested"): ?>
+                <input type="hidden" name="orderid" value="<?= $item["OrderID"] ?>">
+                <input type="hidden" name="productid" value="<?= $item["ProductID"] ?>">
+                <input type="hidden" name="oldStatus" value="<?= $item["Status"] ?>">
+                <input type="hidden" name="requestid" value="<?= $item["RequestID"] ?>">
 
-                        <form action="/manage-orders/request" method="POST">
+                <button type="submit">
+                    Xử lý yêu cầu
+                </button>
 
-                            <input type="hidden" name="orderid" value="<?= $item["OrderID"] ?>">
-                            <input type="hidden" name="productid" value="<?= $item["ProductID"] ?>">
-                            <input type="hidden" name="oldStatus" value="<?= $item["Status"] ?>">
+            </form>
 
-                            <button type="submit">
-                                Xử lý yêu cầu
-                            </button>
+            <?php else: ?>
 
-                        </form>
+            <form action="/manage-orders/change-status/<?= $item["OrderID"] ?>" method="POST">
 
-                    <?php else: ?>
+                <input type="hidden" name="orderid" value="<?= $item["OrderID"] ?>">
+                <input type="hidden" name="productid" value="<?= $item["ProductID"] ?>">
+                <input type="hidden" name="oldStatus" value="<?= $item["Status"] ?>">
 
-                        <form action="/manage-orders/change-status/<?= $item["OrderID"] ?>" method="POST">
+                <select name="status" <?= in_array($item["Status"], ["unreturn", "completed"]) ? "disabled" : "" ?>
+                    onchange="if(confirm('Xác nhận đổi trạng thái?')) this.form.submit(); else location.reload();">
 
-                            <input type="hidden" name="orderid" value="<?= $item["OrderID"] ?>">
-                            <input type="hidden" name="productid" value="<?= $item["ProductID"] ?>">
-                            <input type="hidden" name="oldStatus" value="<?= $item["Status"] ?>">
+                    <option value="pending" disabled <?= $item["Status"] == "pending" ? "selected" : "" ?>>
+                        Chờ xử lý
+                    </option>
 
-                            <select name="status" <?= in_array($item["Status"], ["unreturn", "completed"]) ? "disabled" : "" ?>
-                                onchange="if(confirm('Xác nhận đổi trạng thái?')) this.form.submit(); else location.reload();">
+                    <option value="shipping"
+                        <?= in_array($item["Status"], ["cancel", "return", "unreturn", "requested"]) ? "disabled" : "" ?>
+                        <?= $item["Status"] == "shipping" ? "selected" : "" ?>>
+                        Giao hàng
+                    </option>
 
-                                <option value="pending" disabled <?= $item["Status"] == "pending" ? "selected" : "" ?>>
-                                    Chờ xử lý
-                                </option>
+                    <option value="return"
+                        <?= in_array($item["Status"], ["cancel", "unreturn", "completed", "pending", "shipping"]) ? "disabled" : "" ?>
+                        <?= $item["Status"] == "return" ? "selected" : "" ?>>
+                        Đang hoàn hàng
+                    </option>
 
-                                <option value="shipping"
-                                    <?= in_array($item["Status"], ["cancel", "return", "unreturn", "requested"]) ? "disabled" : "" ?>
-                                    <?= $item["Status"] == "shipping" ? "selected" : "" ?>>
-                                    Giao hàng
-                                </option>
+                    <option value="completed"
+                        <?= in_array($item["Status"], ["cancel", "completed", "pending", "shipping"]) ? "disabled" : "" ?>
+                        <?= $item["Status"] == "completed" ? "selected" : "" ?>>
+                        Hoàn thành
+                    </option>
 
-                                <option value="return"
-                                    <?= in_array($item["Status"], ["cancel", "unreturn", "completed", "pending", "shipping"]) ? "disabled" : "" ?>
-                                    <?= $item["Status"] == "return" ? "selected" : "" ?>>
-                                    Đang hoàn hàng
-                                </option>
+                    <option value="cancel" disabled <?= $item["Status"] == "cancel" ? "selected" : "" ?>>
+                        Đã hủy
+                    </option>
 
-                                <option value="completed"
-                                    <?= in_array($item["Status"], ["cancel", "completed", "pending", "shipping"]) ? "disabled" : "" ?>
-                                    <?= $item["Status"] == "completed" ? "selected" : "" ?>>
-                                    Hoàn thành
-                                </option>
+                </select>
 
-                                <option value="cancel" disabled <?= $item["Status"] == "cancel" ? "selected" : "" ?>>
-                                    Đã hủy
-                                </option>
+            </form>
 
-                            </select>
+            <?php endif; ?>
 
-                        </form>
+        </td>
 
-                    <?php endif; ?>
+    </tr>
 
-                </td>
-
-            </tr>
-
-        <?php endforeach; ?>
+    <?php endforeach; ?>
 
     <?php endif; ?>
 
