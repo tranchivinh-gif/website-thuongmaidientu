@@ -7,6 +7,7 @@ class OrderService
     private $cartService;
     private $shopService;
     private $paymentService;
+    private $customerRequestService;
 
     public function __construct()
     {
@@ -15,6 +16,7 @@ class OrderService
         $this->cartService = new CartService();
         $this->shopService = new ShopService();
         $this->paymentService = new PaymentService();
+        $this->customerRequestService = new CustomerRequestService();
     }
 
     public function getUserOrders($userid)
@@ -184,6 +186,29 @@ class OrderService
             "message" => $result
                 ? "Cập nhật trạng thái thành công."
                 : OrderHelper::renderUpdateStatusFailedMessage($oldstatus, 3)
+        ];
+    }
+
+    public function createCustomerRequest($data)
+    {
+        $data["Image"] = UploadHelper::uploadImage(
+            $data["Image"],
+            "requets",
+        );
+
+        if ($data["Image"] === false) {
+            return [
+                "success" => false,
+                "message" => "Upload ảnh thất bại!"
+            ];
+        }
+
+        $result = $this->customerRequestService->createCustomerRequest($data);
+
+        return [
+            "success" => $result["success"] !== false,
+            "message" => $result["message"],
+            "customerRequestID" => $result["customerRequestID"]
         ];
     }
 }

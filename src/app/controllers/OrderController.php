@@ -18,13 +18,22 @@ class OrderController extends BaseController
         $message = $_SESSION["message"] ?? "";
         unset($_SESSION["message"]);
 
+        $errorRequest = $_SESSION["error"] ?? "";
+        unset($_SESSION["error"]);
+
+        $messageRequest = $_SESSION["messageRequest"] ?? "";
+        unset($_SESSION["messageRequest"]);
+
+
         if ($userorderdetails["success"]) {
             return $this->view(
                 "order/index.php",
                 [
                     "user" => $user,
                     "messageUpdate" => $message,
-                    "userorderdetails" => $userorderdetails["data"]
+                    "userorderdetails" => $userorderdetails["data"],
+                    "errorRequest" => $errorRequest,
+                    "messageRequest" => $messageRequest
                 ]
             );
         }
@@ -97,6 +106,51 @@ class OrderController extends BaseController
     public function updateStatusOfOrderDetailByByUser()
     {
         $_SESSION["message"] = $this->orderService->updateStatusOfOrderDetailByByUser($_POST["orderid"], $_POST["productid"], $_POST["status"], $_POST["oldStatus"])["message"];
+
+        $this->redirect("/my-orders");
+    }
+
+
+    public function formReturn()
+    {
+        $user = $_SESSION['user'] ?? null;
+
+        $this->view(
+            "order/formreturn.php",
+            [
+                "orderid" => $_POST["orderid"],
+                "productid" => $_POST["productid"],
+                "status" => $_POST["status"],
+                "oldStatus" => $_POST["oldStatus"],
+                "user" => $user
+            ]
+        );
+    }
+
+
+    public function returnOrder()
+    {
+        $user = $_SESSION['user'] ?? null;
+
+        $result = $this->orderService->createCustomerRequest([
+            "UserID" => $user["UserID"],
+            "OrderID" => $_POST["orderid"],
+            "ProductID" => $_POST["productid"],
+            "Title" => "Hoàn hàng",
+            "Content" => $_POST["txtcontent"],
+            "Image" => $_FILES["txtimg"],
+        ]);
+
+        if ($result["success"]) {
+
+            $this->orderService->updateStatusOfOrderDetailByByUser($_POST["orderid"], $_POST["productid"], $_POST["status"], $_POST["oldStatus"]);
+
+            $_SESSION["messageRequest"] = $result["message"];
+
+            $this->redirect("/my-orders");
+        }
+
+        $_SESSION["error"] = $result["message"];
 
         $this->redirect("/my-orders");
     }

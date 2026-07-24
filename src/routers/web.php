@@ -201,3 +201,37 @@ $router->post(
         ]
     ]
 );
+
+$router->post(
+    "/my-orders/change-status/return",
+    "OrderController@formReturn",
+    [
+        [
+            "class" => "AuthMiddleware",
+            "roles" => [3]
+        ]
+    ]
+);
+
+$router->post(
+    "/my-orders/change-status/returnConfirm",
+    "OrderController@returnOrder",
+    [
+        [
+            "class" => "AuthMiddleware",
+            "roles" => [3]
+        ]
+    ]
+);
+
+
+$router->post(
+    "/handle-request",
+    "RequestCustomerController@index",
+    [
+        [
+            "class" => "AuthMiddleware",
+            "roles" => [2, 4]
+        ]
+    ]
+);

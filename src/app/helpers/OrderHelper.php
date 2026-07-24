@@ -35,30 +35,26 @@ class OrderHelper
                     </button>
                 </form>
 
-                <form action="/my-orders/change-status/' . $orderid . '" method="POST" style="display:inline">
+                <form action="/my-orders/change-status/return" method="POST" style="display:inline">
                     <input type="hidden" name="orderid" value="' . $orderid . '">
                     <input type="hidden" name="productid" value="' . $productid . '">
-                    <input type="hidden" name="status" value="return">
+                    <input type="hidden" name="status" value="requested">
                     <input type="hidden" name="oldStatus" value="shipping">
 
-                    <button type="submit">Hoàn hàng</button>
+                    <button type="submit">Yêu cầu hoàn hàng</button>
                 </form>';
 
             case "return":
-                return '
-                <button disabled>Đang hoàn hàng</button>';
+                return ' <button disabled>Đang hoàn hàng</button>';
 
             case "unreturn":
-                return '
-                <button disabled>Yêu cầu bị từ chối</button>';
+                return '<button disabled>Yêu cầu bị từ chối</button>';
 
             case "requested":
-                return '
-                <button disabled>Đang duyệt yêu cầu</button>';
+                return '<button disabled>Đang duyệt yêu cầu</button>';
 
             case "completed":
-                return '
-                <button disabled>Hoàn thành</button>';
+                return '<button disabled>Hoàn thành</button>';
 
             default:
                 return "-";

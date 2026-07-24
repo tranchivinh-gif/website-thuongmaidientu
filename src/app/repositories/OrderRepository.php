@@ -60,19 +60,21 @@ class OrderRepository extends BaseModel
     public function getOrderDetailsOfShop($shopid)
     {
         $sql = "SELECT
-                od.OrderID,
-                od.ProductID,
-                od.Quantity,
-                od.UnitPrice,
-                od.Discount,
-                od.Status,
-                p.ProductName,
-                pm.Status as StatusPayment
+            od.OrderID,
+            od.ProductID,
+            od.Quantity,
+            od.UnitPrice,
+            od.Discount,
+            od.Status,
+            p.ProductName,
+            pm.Status AS StatusPayment,
+            cr.RequestID
 
-            FROM order_detail od
-            JOIN product p ON p.ProductID = od.ProductID
-            LEFT JOIN payment pm ON pm.OrderID = od.OrderID
-            WHERE p.ShopID = ?";
+        FROM order_detail od
+        JOIN product p ON p.ProductID = od.ProductID
+        LEFT JOIN payment pm ON pm.OrderID = od.OrderID
+        LEFT JOIN customer_request cr ON od.OrderID = cr.OrderID AND od.ProductID = cr.ProductID
+        WHERE p.ShopID = ?";
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute([$shopid]);
