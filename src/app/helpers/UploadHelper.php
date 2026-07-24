@@ -11,11 +11,33 @@ class UploadHelper
             return $oldImage;
         }
 
+        // Kiểm tra lỗi upload
+        if ($file["error"] !== UPLOAD_ERR_OK) {
+            return false;
+        }
+
+        // Kiểm tra có phải ảnh thật không
+        if (getimagesize($file["tmp_name"]) === false) {
+            return false;
+        }
+
+        // Kiểm tra định dạng
+        $allowedExtensions = ["jpg", "jpeg", "png", "gif", "webp"];
+
         $extension = strtolower(
             pathinfo($file["name"], PATHINFO_EXTENSION)
         );
 
-        $fileName = uniqid() . "." . $extension;
+        if (!in_array($extension, $allowedExtensions)) {
+            return false;
+        }
+
+        // Kiểm tra dung lượng (5MB)
+        if ($file["size"] > 5 * 1024 * 1024) {
+            return false;
+        }
+
+        $fileName = uniqid("", true) . "." . $extension;
 
         $uploadDir = __DIR__ . "/../../public/img/$folder/";
 
@@ -28,12 +50,11 @@ class UploadHelper
         if (!move_uploaded_file($file["tmp_name"], $destination)) {
             return false;
         }
+
         if (
             $oldImage &&
             file_exists($uploadDir . $oldImage)
         ) {
-            // $oldFile = $uploadDir . $oldImage;
-
             unlink($uploadDir . $oldImage);
         }
 

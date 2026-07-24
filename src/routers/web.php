@@ -235,3 +235,14 @@ $router->post(
         ]
     ]
 );
+
+$router->post(
+    '/handle-request/{RequestID}',
+    'RequestCustomerController@handleRequest',
+    [
+        [
+            "class" => "AuthMiddleware",
+            "roles" => [2, 4]
+        ]
+    ]
+);

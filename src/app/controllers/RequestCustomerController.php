@@ -34,4 +34,13 @@ class RequestCustomerController extends BaseController
             ]
         );
     }
+
+    public function handleRequest($RequestID)
+    {
+        $result = $this->customerRequestService->updateStatusOfRequest($RequestID, $_POST["status"]);
+
+        $_SESSION["messageHandleRequest"] = $result["message"];
+
+        $this->redirect("/manage-orders");
+    }
 }

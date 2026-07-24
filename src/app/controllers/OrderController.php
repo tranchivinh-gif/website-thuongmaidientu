@@ -85,13 +85,17 @@ class OrderController extends BaseController
         $message = $_SESSION["message"] ?? "";
         unset($_SESSION["message"]);
 
+        $messageHandleRequest = $_SESSION["messageHandleRequest"] ?? "";
+        unset($_SESSION["messageHandleRequest"]);
+
         $this->view(
             "order/manage.php",
             [
                 "userorderdetails" => $result["data"] ?? [],
                 "message" => $result["message"] ?? "",
                 "messageUpdate" => $message,
-                "user" => $user
+                "user" => $user,
+                "messageHandleRequest" => $messageHandleRequest
             ]
         );
     }

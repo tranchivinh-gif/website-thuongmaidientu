@@ -29,4 +29,15 @@ class CustomerRequestRepository extends BaseModel
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
+
+    public function updateStatusOfRequest($requestid, $status)
+    {
+        $sql = "UPDATE customer_request
+                SET Status = ?
+                WHERE RequestID = ?";
+
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([$status, $requestid]);
+    }
 }

@@ -39,4 +39,15 @@ class CustomerRequestService
             "message" => "Không tìm thấy yêu cầu."
         ];
     }
+
+    public function updateStatusOfRequest($requestid, $status)
+    {
+        $result = $this->customerRequestRepository->updateStatusOfRequest($requestid, $status);
+
+        return [
+            "message" => $result
+                ? "Thành công!"
+                : "Thất bại!"
+        ];
+    }
 }
