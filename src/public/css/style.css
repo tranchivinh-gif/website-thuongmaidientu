@@ -216,3 +216,32 @@ span{
 }
 
 
+.category-menu {
+    margin: auto;
+    width: 100%;
+}
+
+.category-menu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.category-menu li {
+    border-bottom: 1px solid #ccc;
+}
+
+.category-menu h3{
+    text-align: center;
+}
+
+.category-menu a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.category-menu a:hover {
+    background: #f0f0f0;
+}

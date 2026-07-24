@@ -20,7 +20,9 @@ class ProductController extends BaseController
             "products/index.php",
             [
                 "user" => $user,
-                "products" => $products['data']
+                "products" => $products['data'],
+                "leftView" => "products/category.php",
+                "categories" => $this->categoryService->getAllCategories()
             ]
         );
     }
