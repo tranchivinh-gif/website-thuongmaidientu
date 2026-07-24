@@ -246,3 +246,5 @@ $router->post(
         ]
     ]
 );
+
+$router->get('/shops/{ShopID}', 'ShopController@show');

@@ -12,6 +12,18 @@ class ProductRepository extends BaseModel
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    public function getAllProductsByShopID($shopid)
+    {
+        $sql = "SELECT * FROM product
+                WHERE ShopID = ?";
+
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->execute([$shopid]);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     public function getProductDetail($id)
     {
         $sql = "SELECT 

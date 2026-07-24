@@ -209,3 +209,10 @@ span{
     cursor: pointer;
     font: inherit;
 }
+
+.tag-a{
+    text-decoration: none;
+    color: red;
+}
+
+

@@ -14,4 +14,17 @@ class ShopRepository extends BaseModel
 
         return $stmt->fetchColumn();
     }
+
+    public function getShopByShopID($shopid)
+    {
+        $sql = "SELECT s.*, u.UserName 
+                FROM shop s JOIN user u ON s.OwnerID = u.UserID
+                WHERE ShopID = ?";
+
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->execute([$shopid]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
 }

@@ -19,6 +19,14 @@ class ProductService
         ];
     }
 
+    public function getAllProductsByShopID($shopid)
+    {
+        return [
+            "success" => true,
+            "data" => $this->productRepository->getAllProductsByShopID($shopid)
+        ];
+    }
+
     public function getProductDetail($id)
     {
         $product = $this->productRepository->getProductDetail($id);
