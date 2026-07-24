@@ -27,7 +27,7 @@ class UserController extends BaseController
             "users/profile.php",
             [
                 "error" => $error,
-                "user" => $result["data"]
+                "user" => $result["data"]->toArray()
             ]
         );
     }

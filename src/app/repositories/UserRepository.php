@@ -2,58 +2,61 @@
 
 class UserRepository extends BaseModel
 {
-    public function getUserByEmail($email)
+    public function getUserByEmail(string $email): ?User
     {
         $sql = "SELECT * FROM user WHERE Email = ?";
 
         $stmt = $this->db->prepare($sql);
-
         $stmt->execute([$email]);
 
-        return $stmt->fetch(PDO::FETCH_ASSOC);
+        $data = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $data ? User::fromArray($data) : null;
     }
 
-    public function updateLoginCount($userid)
+    public function updateLoginCount(User $user): bool
     {
-        $sql = "UPDATE user SET LoginCount = LoginCount + 1 WHERE UserID = ?";
+        $sql = "UPDATE user
+                SET LoginCount = LoginCount + 1
+                WHERE UserID = ?";
 
         $stmt = $this->db->prepare($sql);
 
-        $stmt->execute([$userid]);
+        $stmt->execute([$user->getUserID()]);
 
         return $stmt->rowCount() > 0;
     }
 
-    public function addUser($data)
+    public function addUser(User $user): bool
     {
-        $sql = "
-        INSERT INTO user (UserName, Email, Password, RoleID)
-        VALUES (?, ?, ?, ?)";
+        $sql = "INSERT INTO user (UserName, Email, Password, RoleID)
+                VALUES (?, ?, ?, ?)";
 
         $stmt = $this->db->prepare($sql);
 
         return $stmt->execute([
-            $data["FullName"],
-            $data["Email"],
-            $data["Password"],
-            $data["RoleID"]
+            $user->getUserName(),
+            $user->getEmail(),
+            $user->getPassword(),
+            $user->getRoleID()
         ]);
     }
 
-    public function getUserById($userId)
+    public function getUserById(int $userId): ?User
     {
         $sql = "SELECT *
             FROM user
             WHERE UserID = ?";
 
         $stmt = $this->db->prepare($sql);
-
         $stmt->execute([$userId]);
 
-        return $stmt->fetch(PDO::FETCH_ASSOC);
+        $data = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $data ? User::fromArray($data) : null;
     }
 
-    public function updateProfile($data)
+    public function updateProfile(User $user): bool
     {
         $sql = "
         UPDATE user
@@ -66,10 +69,10 @@ class UserRepository extends BaseModel
         $stmt = $this->db->prepare($sql);
 
         return $stmt->execute([
-            $data["Image"],
-            $data["Phone"],
-            $data["Address"],
-            $data["UserID"]
+            $user->getImage(),
+            $user->getPhone(),
+            $user->getAddress(),
+            $user->getUserID()
         ]);
     }
 }

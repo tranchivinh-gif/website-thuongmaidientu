@@ -16,15 +16,16 @@ class AuthController extends BaseController
 
     public function handleLogin()
     {
-
         $user = $this->authService->login(
             $_POST["txtemail"],
             $_POST["txtpassword"]
         );
 
         if ($user) {
-            $this->authService->updateLoginCount($user["UserID"]);
-            $_SESSION["user"] = $user;
+            $this->authService->updateLoginCount($user);
+
+            $_SESSION["user"] = $user->toArray();
+
             $_SESSION["success"] = "Đăng nhập thành công";
 
             $this->redirect("/");

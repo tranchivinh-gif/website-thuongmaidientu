@@ -224,6 +224,7 @@ $router->post(
     ]
 );
 
+// yêu cầu
 
 $router->post(
     "/handle-request",
@@ -246,5 +247,7 @@ $router->post(
         ]
     ]
 );
+
+// Shop
 
 $router->get('/shops/{ShopID}', 'ShopController@show');
