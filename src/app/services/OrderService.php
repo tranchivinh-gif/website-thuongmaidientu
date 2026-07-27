@@ -196,12 +196,14 @@ class OrderService
             "requets",
         );
 
-        if ($data["Image"] === false) {
+        if ($data["Image"]["success"] === false) {
             return [
                 "success" => false,
                 "message" => "Upload ảnh thất bại!"
             ];
         }
+
+        $data["Image"] = $data["Image"]["data"];
 
         $result = $this->customerRequestService->createCustomerRequest($data);
 

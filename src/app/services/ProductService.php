@@ -120,12 +120,14 @@ class ProductService
             "products"
         );
 
-        if ($data["image"] === false) {
+        if ($data["image"]["success"] === false) {
             return [
                 "success" => false,
-                "message" => "Upload ảnh thất bại."
+                "message" => $data["image"]["message"]
             ];
         }
+
+        $data["image"] = $data["image"]["data"];
 
         $status = $this->productRepository->addProduct($data);
 
@@ -162,12 +164,14 @@ class ProductService
             $data["OldImage"]
         );
 
-        if ($data["Image"] === false) {
+        if ($data["Image"]["success"] === false) {
             return [
                 "success" => false,
                 "message" => "Upload ảnh thất bại."
             ];
         }
+
+        $data["Image"] = $data["Image"]["data"];
 
         $status = $this->productRepository->editProduct($data);
 

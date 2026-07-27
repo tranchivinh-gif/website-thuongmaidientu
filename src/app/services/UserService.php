@@ -34,18 +34,15 @@ class UserService
             $data["OldImage"]
         );
 
-        if ($image === false) {
-            return [
-                "success" => false,
-                "message" => "Upload ảnh thất bại"
-            ];
+        if ($image["success"] === false) {
+            return $image;
         }
 
         $user = new User(
             userID: $data["UserID"],
             phone: $data["Phone"],
             address: $data["Address"],
-            image: $image
+            image: $image["data"]
         );
 
         $result = $this->userRepository->updateProfile($user);

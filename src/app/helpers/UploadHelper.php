@@ -8,17 +8,23 @@ class UploadHelper
             !isset($file) ||
             $file["error"] === UPLOAD_ERR_NO_FILE
         ) {
-            return $oldImage;
+            return [
+                "success" => true,
+                "data" => $oldImage
+            ];
         }
 
         // Kiểm tra lỗi upload
         if ($file["error"] !== UPLOAD_ERR_OK) {
-            return false;
+            throw new UploadException("Có lỗi trong quá trình tải ảnh!");
         }
 
         // Kiểm tra có phải ảnh thật không
         if (getimagesize($file["tmp_name"]) === false) {
-            return false;
+            return [
+                "success" => false,
+                "message" => "Vui lòng chọn đúng định dạng ảnh!"
+            ];
         }
 
         // Kiểm tra định dạng
@@ -29,12 +35,18 @@ class UploadHelper
         );
 
         if (!in_array($extension, $allowedExtensions)) {
-            return false;
+            return [
+                "success" => false,
+                "message" => "Vui lòng chọn đúng định dạng ảnh!"
+            ];
         }
 
         // Kiểm tra dung lượng (5MB)
         if ($file["size"] > 5 * 1024 * 1024) {
-            return false;
+            return [
+                "success" => false,
+                "message" => "Kích thước vượt 5MB!"
+            ];
         }
 
         $fileName = uniqid("", true) . "." . $extension;
@@ -48,7 +60,7 @@ class UploadHelper
         $destination = $uploadDir . $fileName;
 
         if (!move_uploaded_file($file["tmp_name"], $destination)) {
-            return false;
+            throw new UploadException("Không thể tải ảnh lên!");
         }
 
         if (
@@ -58,7 +70,11 @@ class UploadHelper
             unlink($uploadDir . $oldImage);
         }
 
-        return $fileName;
+        // return $fileName;
+        return [
+            "success" => true,
+            "data" => $fileName
+        ];
     }
 
     public static function deleteImage($image, $folder)
