@@ -146,16 +146,21 @@ class ProductController extends BaseController
             "status"      => $_POST["status"]
         ];
 
-        $status = $this->productService->addProduct(
-            $user["UserID"],
-            $user["RoleID"],
-            $data
-        );
+        try {
+            $status = $this->productService->addProduct(
+                $user["UserID"],
+                $user["RoleID"],
+                $data
+            );
+        } catch (UploadException $e) {
+            $_SESSION["message"] = $e->getMessage();
+            return $this->redirect("/manage-products/add");
+        }
 
         $_SESSION["message"] = $status["message"];
 
         if (!$status["success"]) {
-            $this->redirect("/manage-products/add");
+            return $this->redirect("/manage-products/add");
         }
 
         $this->redirect("/manage-products");

@@ -42,7 +42,13 @@ class UserController extends BaseController
             "Image"    => $_FILES["image"]
         ];
 
-        $result = $this->userService->updateProfile($data);
+        try {
+            $result = $this->userService->updateProfile($data);
+        } catch (UploadException $e) {
+            $_SESSION["error"] = $e->getMessage();
+
+            return $this->redirect("/my-account");
+        }
 
         $_SESSION[$result["success"] ? "success" : "error"] = $result["message"];
 
