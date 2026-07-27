@@ -41,12 +41,14 @@ class UserService
             ];
         }
 
-        $result = $this->userRepository->updateProfile([
-            "UserID"  => $data["UserID"],
-            "Phone"   => $data["Phone"],
-            "Address" => $data["Address"],
-            "Image"   => $image
-        ]);
+        $user = new User(
+            userID: $data["UserID"],
+            phone: $data["Phone"],
+            address: $data["Address"],
+            image: $image
+        );
+
+        $result = $this->userRepository->updateProfile($user);
 
         if (!$result) {
             return [
@@ -55,7 +57,7 @@ class UserService
             ];
         }
 
-        $_SESSION["user"] = $this->userRepository->getUserById($data["UserID"]);
+        $_SESSION["user"] = $this->userRepository->getUserById($user->getUserID())->toArray();
 
         return [
             "success" => true,

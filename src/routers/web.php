@@ -38,6 +38,8 @@ $router->get('/signup', 'AuthController@signup', ['GuestMiddleware']);
 // sản phẩm
 $router->get('/products', 'ProductController@index');
 
+$router->get('/products/category/{productid:int}', 'ProductController@productOfCategory');
+
 // quản lý sản phẩm
 $router->get(
     '/manage-products',
@@ -73,7 +75,7 @@ $router->post(
 );
 
 $router->get(
-    '/manage-products/edit/{productid}',
+    '/manage-products/edit/{productid:int}',
     'ProductController@formEdit',
     [
         [
@@ -84,7 +86,7 @@ $router->get(
 );
 
 $router->post(
-    '/manage-products/delete/{productid}',
+    '/manage-products/delete/{productid:int}',
     'ProductController@delete',
     [
         [
@@ -95,7 +97,7 @@ $router->post(
 );
 
 $router->post(
-    '/manage-products/edit/{productid}',
+    '/manage-products/edit/{productid:int}',
     'ProductController@edit',
     [
         [
@@ -118,7 +120,7 @@ $router->get(
 );
 
 $router->post(
-    '/manage-orders/change-status/{orderID}',
+    '/manage-orders/change-status/{orderID:int}',
     'OrderController@changeStatusByManager',
     [
         [
@@ -129,10 +131,10 @@ $router->post(
 );
 
 // tìm kiếm sản phẩm
-$router->get('/search', 'ProductController@search');
+$router->get('/search/{productname}', 'ProductController@search');
 
 // chi tiết sản phẩm
-$router->get("/product/detail/{id}", "ProductController@detail");
+$router->get("/product/detail/{id:int}", "ProductController@detail");
 
 // giỏ hàng
 $router->get(
@@ -147,7 +149,7 @@ $router->get(
 );
 
 $router->post(
-    "/cart/add/{id}",
+    "/cart/add/{id:int}",
     "CartController@add",
     [
         [
@@ -192,7 +194,7 @@ $router->post(
 );
 
 $router->post(
-    "/my-orders/change-status/{orderID}",
+    "/my-orders/change-status/{orderID:int}",
     "OrderController@updateStatusOfOrderDetailByByUser",
     [
         [
@@ -224,6 +226,7 @@ $router->post(
     ]
 );
 
+// yêu cầu
 
 $router->post(
     "/handle-request",
@@ -237,7 +240,7 @@ $router->post(
 );
 
 $router->post(
-    '/handle-request/{RequestID}',
+    '/handle-request/{RequestID:int}',
     'RequestCustomerController@handleRequest',
     [
         [
@@ -247,4 +250,6 @@ $router->post(
     ]
 );
 
-$router->get('/shops/{ShopID}', 'ShopController@show');
+// Shop
+
+$router->get('/shops/{ShopID:int}', 'ShopController@show');

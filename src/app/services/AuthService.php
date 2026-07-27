@@ -17,22 +17,20 @@ class AuthService
             return false;
         }
 
-        if ($user["Password"] !== md5($password)) {
+        if ($user->getPassword() !== md5($password)) {
             return false;
         }
 
         return $user;
     }
 
-    public function updateLoginCount($userid)
+    public function updateLoginCount(User $user)
     {
-        $this->userRepository->updateLoginCount($userid);
+        $this->userRepository->updateLoginCount($user);
     }
 
     public function signup($data)
     {
-        // xử lý nghiệp vụ ở đây
-
         // 1. Lấy dữ liệu từ $data
         $fullname   = trim($data["txtfullname"]);
         $email      = trim($data["txtemail"]);
@@ -57,16 +55,17 @@ class AuthService
             ];
         }
 
-        // 4. Mã hóa mật khẩu
-        $password = md5($password);
+        // 4. Tạo User Entity
+        $user = new User(
+            roleID: $role,
+            userName: $fullname,
+            email: $email,
+            password: md5($password),
+            status: 1
+        );
 
         // 5. Gọi repository thêm user
-        $status = $this->userRepository->addUser([
-            "FullName" => $fullname,
-            "Email" => $email,
-            "Password" => $password,
-            "RoleID" => $role
-        ]);
+        $status = $this->userRepository->addUser($user);
 
         // 6. Trả về kết quả
         if ($status) {
@@ -74,11 +73,11 @@ class AuthService
                 "success" => true,
                 "message" => "Đăng ký thành công"
             ];
-        } else {
-            return [
-                "success" => false,
-                "message" => "Đăng ký thất bại"
-            ];
         }
+
+        return [
+            "success" => false,
+            "message" => "Đăng ký thất bại"
+        ];
     }
 }

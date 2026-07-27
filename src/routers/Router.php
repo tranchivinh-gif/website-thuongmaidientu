@@ -28,7 +28,21 @@ class Router
 
         foreach ($this->routes[$method] ?? [] as $routeUri => $route) {
 
-            $pattern = preg_replace('/\{[a-zA-Z]+\}/', '([0-9]+)', $routeUri);
+            $patterns = [
+                'int'    => '([0-9]+)',
+                'string' => '([^/]+)',
+                'slug'   => '([a-zA-Z0-9-]+)',
+                'uuid'   => '([a-f0-9-]+)',
+            ];
+
+            $pattern = preg_replace_callback(
+                '/\{([a-zA-Z]+)(?::([a-zA-Z]+))?\}/',
+                function ($matches) use ($patterns) {
+                    $type = $matches[2] ?? 'string';
+                    return $patterns[$type] ?? $patterns['string'];
+                },
+                $routeUri
+            );
 
             if (preg_match("#^" . $pattern . "$#", $uri, $matches)) {
 
