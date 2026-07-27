@@ -27,10 +27,39 @@ class ProductController extends BaseController
         );
     }
 
-    public function search()
+    public function productOfCategory($productid)
     {
-        $keyword = $_GET['txtsearch'] ?? '';
-        echo $keyword;
+        $user = $_SESSION['user'] ?? null;
+        $products = $this->productService->getAllProductsByCategory($productid);
+
+        $this->view(
+            "products/index.php",
+            [
+                "user" => $user,
+                "products" => $products['data'],
+                "leftView" => "products/category.php",
+                "categories" => $this->categoryService->getAllCategories()
+            ]
+        );
+    }
+
+    public function search($productname)
+    {
+        $productname = urldecode($productname);
+
+        $user = $_SESSION['user'] ?? null;
+
+        $products = $this->productService->getAllProductByName($productname);
+
+        $this->view(
+            "products/index.php",
+            [
+                "user" => $user,
+                "products" => $products['data'],
+                "leftView" => "products/category.php",
+                "categories" => $this->categoryService->getAllCategories()
+            ]
+        );
     }
 
     public function detail($id)

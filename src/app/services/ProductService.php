@@ -19,6 +19,22 @@ class ProductService
         ];
     }
 
+    public function getAllProductsByCategory($productid)
+    {
+        return [
+            "success" => true,
+            "data" => $this->productRepository->getAllProductsByCategory($productid)
+        ];
+    }
+
+    public function getAllProductByName($productname)
+    {
+        return [
+            "success" => true,
+            "data" => $this->productRepository->getAllProductByName($productname)
+        ];
+    }
+
     public function getAllProductsByShopID($shopid)
     {
         return [

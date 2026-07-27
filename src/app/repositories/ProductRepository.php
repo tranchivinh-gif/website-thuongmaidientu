@@ -12,6 +12,30 @@ class ProductRepository extends BaseModel
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    public function getAllProductsByCategory($productid)
+    {
+        $sql = "SELECT * FROM product
+                WHERE CategoryID = ?";
+
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->execute([$productid]);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function getAllProductByName($productname)
+    {
+        $sql = "SELECT * FROM product
+                WHERE ProductName LIKE ?";
+
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->execute(["%{$productname}%"]);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     public function getAllProductsByShopID($shopid)
     {
         $sql = "SELECT * FROM product

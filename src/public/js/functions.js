@@ -137,3 +137,13 @@ function kiemTraTatCaSoLuong() {
 
     return true;
 }
+
+function searchProduct(e) {
+    e.preventDefault();
+
+    const keyword = document.getElementById("txtsearch").value.trim();
+
+    window.location.href = "/search/" + encodeURIComponent(keyword);
+}
+
+document.getElementById("searchForm").addEventListener("submit", searchProduct);
