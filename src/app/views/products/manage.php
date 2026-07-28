@@ -6,7 +6,7 @@ alert("<?= htmlspecialchars($message) ?>");
 
 <?php if (!empty($error)): ?>
 
-<p><?= htmlspecialchars($error) ?></p>
+<p><?= htmlspecialchars($error) ?> <span><a class="tag-a" href="setup/shop">Thiết lập ngay</a></span></p>
 
 <?php else: ?>
 

@@ -245,3 +245,14 @@ span{
 .category-menu a:hover {
     background: #f0f0f0;
 }
+
+.logo-img{
+    border-radius: 50px;
+    height: 50px;
+    width: 50px;
+}
+
+.shop-logo{
+    display: flex;
+    justify-content: center;
+}

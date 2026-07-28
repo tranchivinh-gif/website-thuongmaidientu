@@ -16,25 +16,34 @@ class AuthController extends BaseController
 
     public function handleLogin()
     {
-        $user = $this->authService->login(
+        $result = $this->authService->login(
             $_POST["txtemail"],
             $_POST["txtpassword"]
         );
 
-        if ($user) {
-            $this->authService->updateLoginCount($user);
-
-            $_SESSION["user"] = $user->toArray();
-
-            $_SESSION["success"] = "Đăng nhập thành công";
-
-            $this->redirect("/");
-        } else {
-            $this->view(
+        if (!$result) {
+            return $this->view(
                 "auth/login.php",
                 ["error" => "Email hoặc mật khẩu không đúng"]
             );
         }
+
+        $user = $result["user"];
+
+        $this->authService->updateLoginCount($user);
+
+        $_SESSION["user"] = $user->toArray();
+
+        if ($result["needSetupShop"]) {
+
+            $_SESSION["success"] = "Đăng nhập thành công, vui lòng thiết lập cửa hàng của bạn!";
+
+            return $this->redirect("/setup/shop");
+        }
+
+        $_SESSION["success"] = "Đăng nhập thành công";
+
+        return $this->redirect("/");
     }
 
     public function signup()
@@ -44,10 +53,10 @@ class AuthController extends BaseController
 
     public function handleSignup()
     {
-
         $status = $this->authService->signup($_POST);
 
         if ($status["success"]) {
+
             $this->view(
                 "auth/login.php",
                 ["success" => $status["message"]]
