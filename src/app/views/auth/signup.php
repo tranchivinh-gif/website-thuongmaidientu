@@ -1,7 +1,7 @@
 <?php if (isset($error)): ?>
-<script>
-alert("<?= $error ?>");
-</script>
+    <script>
+        alert("<?= $error ?>");
+    </script>
 <?php endif; ?>
 
 <form action="/signup" method="POST">
@@ -24,7 +24,7 @@ alert("<?= $error ?>");
         </tr>
         <tr>
             <td>Chủ cửa hàng?</td>
-            <td>Có<input type="radio" name="slcrole" value="4"> Không<input type="radio" name="slcrole" value="3"
+            <td>Có<input type="radio" name="slcrole" value="2"> Không<input type="radio" name="slcrole" value="3"
                     checked></td>
         </tr>
         <tr>

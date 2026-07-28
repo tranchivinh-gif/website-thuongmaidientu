@@ -11,17 +11,15 @@ class MenuHelper
 
         if (isset($_SESSION["user"])) {
 
-            if ($_SESSION["user"]["RoleID"] == 4) {
+            if ($_SESSION["user"]["RoleID"] == 2) {
                 $menus[] = ['name' => 'Quản lý sản phẩm', 'url' => '/manage-products'];
                 $menus[] = ['name' => 'Quản lý đơn hàng', 'url' => '/manage-orders'];
-                $menus[] = ['name' => 'Quản lý nhân viên', 'url' => '/manage-employees'];
-            } elseif ($_SESSION["user"]["RoleID"] == 2) {
-                $menus[] = ['name' => 'Quản lý sản phẩm', 'url' => '/manage-products'];
-                $menus[] = ['name' => 'Quản lý đơn hàng', 'url' => '/manage-orders'];
-            } else {
+            } elseif ($_SESSION["user"]["RoleID"] == 3) {
                 $menus[] = ['name' => 'Đơn hàng của tôi', 'url' => '/my-orders'];
                 $menus[] = ['name' => 'Giỏ hàng', 'url' => '/cart'];
                 $menus[] = ['name' => 'Tài khoản của tôi', 'url' => '/my-account'];
+            } else {
+                $menus[] = ['name' => 'Quản trị tối cao', 'url' => '/admin'];
             }
 
             $menus[] = [

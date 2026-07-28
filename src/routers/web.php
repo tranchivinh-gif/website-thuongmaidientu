@@ -47,7 +47,7 @@ $router->get(
     [
         [
             "class" => "AuthMiddleware",
-            "roles" => [2, 4]
+            "roles" => [2]
         ]
     ]
 );
@@ -58,7 +58,7 @@ $router->get(
     [
         [
             "class" => "AuthMiddleware",
-            "roles" => [2, 4]
+            "roles" => [2]
         ]
     ]
 );
@@ -69,7 +69,7 @@ $router->post(
     [
         [
             "class" => "AuthMiddleware",
-            "roles" => [2, 4]
+            "roles" => [2]
         ]
     ]
 );
@@ -80,7 +80,7 @@ $router->get(
     [
         [
             "class" => "AuthMiddleware",
-            "roles" => [2, 4]
+            "roles" => [2]
         ]
     ]
 );
@@ -91,7 +91,7 @@ $router->post(
     [
         [
             "class" => "AuthMiddleware",
-            "roles" => [2, 4]
+            "roles" => [2]
         ]
     ]
 );
@@ -102,7 +102,7 @@ $router->post(
     [
         [
             "class" => "AuthMiddleware",
-            "roles" => [2, 4]
+            "roles" => [2]
         ]
     ]
 );
@@ -114,7 +114,7 @@ $router->get(
     [
         [
             "class" => "AuthMiddleware",
-            "roles" => [2, 4]
+            "roles" => [2]
         ]
     ]
 );
@@ -125,7 +125,7 @@ $router->post(
     [
         [
             "class" => "AuthMiddleware",
-            "roles" => [2, 4]
+            "roles" => [2]
         ]
     ]
 );
@@ -234,7 +234,7 @@ $router->post(
     [
         [
             "class" => "AuthMiddleware",
-            "roles" => [2, 4]
+            "roles" => [2]
         ]
     ]
 );
@@ -245,7 +245,7 @@ $router->post(
     [
         [
             "class" => "AuthMiddleware",
-            "roles" => [2, 4]
+            "roles" => [2]
         ]
     ]
 );

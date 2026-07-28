@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jul 18, 2026 at 04:48 PM
+-- Generation Time: Jul 28, 2026 at 10:59 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -62,9 +62,9 @@ CREATE TABLE `category_product` (
 --
 
 INSERT INTO `category_product` (`CategoryID`, `CategoryName`, `Description`) VALUES
-(0, 'Chưa phân loại', NULL),
-(1, 'Thời trang', NULL),
-(2, 'Đồ ăn', NULL);
+(0, 'Chưa Phân Loại', NULL),
+(1, 'Thời Trang', NULL),
+(2, 'Phụ Kiện', NULL);
 
 -- --------------------------------------------------------
 
@@ -127,25 +127,6 @@ CREATE TRIGGER `trg_unaccept_return` AFTER UPDATE ON `customer_request` FOR EACH
 end
 $$
 DELIMITER ;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `employee`
---
-
-CREATE TABLE `employee` (
-  `UserID` int(11) NOT NULL,
-  `ShopID` int(11) NOT NULL,
-  `Position` varchar(100) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `employee`
---
-
-INSERT INTO `employee` (`UserID`, `ShopID`, `Position`) VALUES
-(2, 1, NULL);
 
 -- --------------------------------------------------------
 
@@ -217,12 +198,9 @@ CREATE TABLE `product` (
 --
 
 INSERT INTO `product` (`ProductID`, `CategoryID`, `ShopID`, `ProductName`, `Price`, `Discount`, `Description`, `Image`, `Stock`, `Status`) VALUES
-(1, 1, 1, 'ví dụ 1', 99000.00, 87000.00, '', 'vidu1.png', 10, 1),
-(2, 0, 1, 'ví dụ 2', 190000.00, 99000.00, '', 'vidu2.png', 10, 1),
-(3, 0, 1, 'ví dụ 3', 199000.00, 100000.00, '', 'vidu3.png', 10, 1),
-(4, 2, 2, 'ví dụ 4', 69000.00, 40000.00, '', 'vidu4.png', 10, 1),
-(5, 2, 2, 'ví dụ 5', 59000.00, 20000.00, '', 'vidu5.png', 10, 1),
-(6, 0, 2, 'ví dụ 6', 70000.00, 50000.00, 'khá', 'vidu6.png', 10, 1);
+(1, 1, 1, 'Quần dài', 120000.00, 100000.00, 'quần đẹp', 'vidu1.png', 10, 1),
+(2, 1, 1, 'Quần ngắn', 130000.00, 110000.00, 'quần mới nhất', 'vidu2.png', 10, 1),
+(3, 1, 1, 'Áo dài', 140000.00, 120000.00, 'áo mới nhất', 'vidu3.png', 10, 1);
 
 -- --------------------------------------------------------
 
@@ -255,23 +233,8 @@ CREATE TABLE `role` (
 
 INSERT INTO `role` (`RoleID`, `RoleName`) VALUES
 (1, 'admin'),
-(2, 'employee'),
-(3, 'member'),
-(4, 'owner');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `seller_request`
---
-
-CREATE TABLE `seller_request` (
-  `RequestID` int(11) NOT NULL,
-  `ShopID` int(11) DEFAULT NULL,
-  `Title` varchar(255) DEFAULT NULL,
-  `Content` varchar(500) DEFAULT NULL,
-  `Status` varchar(50) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+(2, 'owner'),
+(3, 'user');
 
 -- --------------------------------------------------------
 
@@ -293,8 +256,7 @@ CREATE TABLE `shop` (
 --
 
 INSERT INTO `shop` (`ShopID`, `OwnerID`, `ShopName`, `Description`, `Logo`, `Status`) VALUES
-(1, 4, 'Shop quần áo', NULL, NULL, 1),
-(2, 5, 'Shop đồ ăn', NULL, NULL, 1);
+(1, 2, 'Thời Trang', 'Các sản phẩm thời trang mới nhất', NULL, 1);
 
 -- --------------------------------------------------------
 
@@ -320,11 +282,9 @@ CREATE TABLE `user` (
 --
 
 INSERT INTO `user` (`UserID`, `RoleID`, `UserName`, `Email`, `Password`, `Image`, `Phone`, `Address`, `Status`, `LoginCount`) VALUES
-(1, 1, 'tranchivinh', 'vinh@gmail.com', '202cb962ac59075b964b07152d234b70', NULL, NULL, NULL, 1, 10),
-(2, 2, 'nguyenthuydanchinh', 'chinh@gmail.com', '202cb962ac59075b964b07152d234b70', NULL, NULL, NULL, 1, 16),
-(3, 3, 'nguyenhoangvu', 'vu@gmail.com', '202cb962ac59075b964b07152d234b70', NULL, NULL, NULL, 1, 2),
-(4, 4, 'huynhhuutuan', 'tuan@gmail.com', '202cb962ac59075b964b07152d234b70', NULL, NULL, NULL, 1, 33),
-(5, 4, 'nguyentiendung', 'dung@gmail.com', '202cb962ac59075b964b07152d234b70', NULL, NULL, NULL, 1, 11);
+(1, 1, 'Trần Chí Vĩnh', 'vinh@gmail.com', '202cb962ac59075b964b07152d234b70', NULL, NULL, NULL, 1, 1),
+(2, 2, 'Nguyễn Thùy Đan Chinh', 'chinh@gmail.com', '202cb962ac59075b964b07152d234b70', NULL, NULL, NULL, 1, 2),
+(3, 3, 'User', 'user@gmail.com', '202cb962ac59075b964b07152d234b70', NULL, NULL, NULL, 1, 2);
 
 --
 -- Indexes for dumped tables
@@ -366,13 +326,6 @@ ALTER TABLE `customer_request`
   ADD KEY `fk_cr_user` (`UserID`),
   ADD KEY `OrderID` (`OrderID`),
   ADD KEY `ProductID` (`ProductID`);
-
---
--- Indexes for table `employee`
---
-ALTER TABLE `employee`
-  ADD PRIMARY KEY (`UserID`,`ShopID`),
-  ADD KEY `fk_employee_shop` (`ShopID`);
 
 --
 -- Indexes for table `order`
@@ -419,13 +372,6 @@ ALTER TABLE `role`
   ADD UNIQUE KEY `RoleName` (`RoleName`);
 
 --
--- Indexes for table `seller_request`
---
-ALTER TABLE `seller_request`
-  ADD PRIMARY KEY (`RequestID`),
-  ADD KEY `fk_sr_shop` (`ShopID`);
-
---
 -- Indexes for table `shop`
 --
 ALTER TABLE `shop`
@@ -454,7 +400,7 @@ ALTER TABLE `cart`
 -- AUTO_INCREMENT for table `category_product`
 --
 ALTER TABLE `category_product`
-  MODIFY `CategoryID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `CategoryID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `comment`
@@ -484,7 +430,7 @@ ALTER TABLE `payment`
 -- AUTO_INCREMENT for table `product`
 --
 ALTER TABLE `product`
-  MODIFY `ProductID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `ProductID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `review`
@@ -496,25 +442,19 @@ ALTER TABLE `review`
 -- AUTO_INCREMENT for table `role`
 --
 ALTER TABLE `role`
-  MODIFY `RoleID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
-
---
--- AUTO_INCREMENT for table `seller_request`
---
-ALTER TABLE `seller_request`
-  MODIFY `RequestID` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `RoleID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `shop`
 --
 ALTER TABLE `shop`
-  MODIFY `ShopID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `ShopID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `user`
 --
 ALTER TABLE `user`
-  MODIFY `UserID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `UserID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- Constraints for dumped tables
@@ -549,13 +489,6 @@ ALTER TABLE `customer_request`
   ADD CONSTRAINT `fk_cr_user` FOREIGN KEY (`UserID`) REFERENCES `user` (`UserID`);
 
 --
--- Constraints for table `employee`
---
-ALTER TABLE `employee`
-  ADD CONSTRAINT `fk_employee_shop` FOREIGN KEY (`ShopID`) REFERENCES `shop` (`ShopID`),
-  ADD CONSTRAINT `fk_employee_user` FOREIGN KEY (`UserID`) REFERENCES `user` (`UserID`);
-
---
 -- Constraints for table `order`
 --
 ALTER TABLE `order`
@@ -587,12 +520,6 @@ ALTER TABLE `product`
 ALTER TABLE `review`
   ADD CONSTRAINT `fk_review_product` FOREIGN KEY (`ProductID`) REFERENCES `product` (`ProductID`),
   ADD CONSTRAINT `fk_review_user` FOREIGN KEY (`UserID`) REFERENCES `user` (`UserID`);
-
---
--- Constraints for table `seller_request`
---
-ALTER TABLE `seller_request`
-  ADD CONSTRAINT `fk_sr_shop` FOREIGN KEY (`ShopID`) REFERENCES `shop` (`ShopID`);
 
 --
 -- Constraints for table `shop`
