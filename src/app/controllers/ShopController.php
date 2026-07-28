@@ -26,4 +26,41 @@ class ShopController extends BaseController
             "products" => $products
         ]);
     }
+
+    public function setUpShop()
+    {
+        $message = $_SESSION["success"] ?? "";
+        unset($_SESSION["success"]);
+
+        $this->view(
+            "auth/shop.php",
+            ["message" => $message]
+        );
+    }
+
+    public function createShop()
+    {
+        $user = $_SESSION["user"] ?? null;
+
+        try {
+            $result = $this->shopService->createNewShop([
+                "ownerId" => $user["UserID"],
+                "shopName" => $_POST["shopName"],
+                "description" => $_POST["description"],
+                "logo" => $_FILES["logo"]
+            ]);
+        } catch (UploadException $e) {
+
+            $_SESSION["message"] = $e->getMessage();
+
+            return $this->redirect("/manage-products");
+        }
+
+        $this->view(
+            "products/manage.php",
+            [
+                "message" => $result["message"]
+            ]
+        );
+    }
 }

@@ -3,10 +3,12 @@
 class AuthService
 {
     private $userRepository;
+    private $shopService;
 
     public function __construct()
     {
         $this->userRepository = new UserRepository();
+        $this->shopService = new ShopService();
     }
 
     public function login($email, $password)
@@ -21,7 +23,20 @@ class AuthService
             return false;
         }
 
-        return $user;
+        $needSetupShop = false;
+
+        if ($user->getRoleID() == 2) {
+            $shopId = $this->shopService->getShopIdByUserId($user->getUserID());
+
+            if (empty($shopId)) {
+                $needSetupShop = true;
+            }
+        }
+
+        return [
+            "user" => $user,
+            "needSetupShop" => $needSetupShop
+        ];
     }
 
     public function updateLoginCount(User $user)
@@ -71,7 +86,8 @@ class AuthService
         if ($status) {
             return [
                 "success" => true,
-                "message" => "Đăng ký thành công"
+                "message" => "Đăng ký thành công",
+                "role" => ($user->getRoleID() == 2)
             ];
         }
 

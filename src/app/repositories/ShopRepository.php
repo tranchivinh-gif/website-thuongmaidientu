@@ -27,4 +27,27 @@ class ShopRepository extends BaseModel
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
+
+    public function createNewShop($data)
+    {
+        $sql = "INSERT INTO shop
+            (
+                OwnerID,
+                ShopName,
+                Description,
+                Logo,
+                Status
+            )
+            VALUES (?, ?, ?, ?, ?)";
+
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([
+            $data["ownerId"],
+            $data["shopName"],
+            $data["description"],
+            $data["logo"],
+            $data["status"]
+        ]);
+    }
 }

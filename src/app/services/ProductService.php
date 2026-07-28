@@ -104,7 +104,7 @@ class ProductService
             return [
                 "success" => false,
                 "data" => [],
-                "message" => "Không tìm thấy cửa hàng"
+                "message" => "Bạn chưa thiết lập cửa hàng!"
             ];
         }
     }

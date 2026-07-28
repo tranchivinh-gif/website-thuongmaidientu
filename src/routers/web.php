@@ -35,6 +35,9 @@ $router->post(
 $router->post('/signup', 'AuthController@handleSignup', ['GuestMiddleware']);
 $router->get('/signup', 'AuthController@signup', ['GuestMiddleware']);
 
+$router->get('/setup/shop', 'ShopController@setUpShop', ['AuthMiddleware']);
+$router->post('/setup/shop', 'ShopController@createShop', ['AuthMiddleware']);
+
 // sản phẩm
 $router->get('/products', 'ProductController@index');
 

@@ -36,7 +36,8 @@
 
         <p>
             <a href="/shops/<?= $product["ShopID"] ?>" class="tag-a">
-                <img src="/public/img/users/<?= !empty($product["Logo"]) ? $product["Logo"] : 'default.jpg' ?>"
+                <img class="logo-img"
+                    src="/public/img/shop/<?= !empty($product["Logo"]) ? $product["Logo"] : 'default.jpg' ?>"
                     alt="<?= $product["ShopName"] ?>" style="width:80px;height:auto;">
             </a>
         </p>
