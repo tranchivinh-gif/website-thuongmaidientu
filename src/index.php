@@ -13,5 +13,8 @@ $router = new Router();
 // xem bảng router
 require_once __DIR__ . "/routers/web.php";
 
+// xem bảng api
+require_once __DIR__ . "/routers/api.php";
+
 // gọi controller và method
 $router->dispatch($_SERVER["REQUEST_URI"], $_SERVER["REQUEST_METHOD"]);

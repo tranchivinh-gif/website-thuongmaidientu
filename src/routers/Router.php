@@ -21,6 +21,14 @@ class Router
         ];
     }
 
+    public function put($uri, $action, $middleware = [])
+    {
+        $this->routes['PUT'][$uri] = [
+            'action' => $action,
+            'middleware' => $middleware
+        ];
+    }
+
     // gọi controler và method tương ứng
     public function dispatch($uri, $method)
     {
