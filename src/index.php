@@ -1,7 +1,8 @@
 <?php
 
 session_start();
-// session_destroy();
+
+require_once __DIR__ . './../vendor/autoload.php';
 
 // tự động require các controller chưa được định nghĩa
 require_once __DIR__ . "/config/autoload.php";
