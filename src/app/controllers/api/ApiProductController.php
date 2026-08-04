@@ -19,7 +19,7 @@ class ApiProductController extends BaseApiController
         );
     }
 
-    public function detail($id)
+    public function show($id)
     {
         $result = $this->productService->getProductDetail($id);
 
@@ -29,7 +29,7 @@ class ApiProductController extends BaseApiController
         );
     }
 
-    public function add()
+    public function store()
     {
         $user = $_SERVER["AUTH_USER"];
 
@@ -60,6 +60,35 @@ class ApiProductController extends BaseApiController
         return $this->json(
             $result,
             $result["success"] ? 201 : 400
+        );
+    }
+
+    public function update($productid)
+    {
+        $data = [
+            "ProductID"   => $productid,
+            "CategoryID"  => $_POST["categoryId"] ?? null,
+            "ProductName" => $_POST["productName"] ?? null,
+            "Price"       => $_POST["price"] ?? null,
+            "Discount"    => $_POST["discount"] ?? null,
+            "Description" => $_POST["description"] ?? null,
+            "Stock"       => $_POST["stock"] ?? null,
+            "Status"      => $_POST["status"] ?? null,
+            "Image"       => $_FILES["image"] ?? null
+        ];
+
+        try {
+            $result = $this->productService->editProductAPI($data);
+        } catch (UploadException $e) {
+            return $this->json([
+                "success" => false,
+                "message" => $e->getMessage()
+            ], 500);
+        }
+
+        return $this->json(
+            $result,
+            $result["success"] ? 200 : 400
         );
     }
 }

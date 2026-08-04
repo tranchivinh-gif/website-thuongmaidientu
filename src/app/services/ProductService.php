@@ -183,6 +183,50 @@ class ProductService
         ];
     }
 
+    public function editProductAPI($data)
+    {
+        $result = $this->getProductDetailForEdit($data["ProductID"]);
+
+        if (!$result["success"]) {
+            return $result;
+        }
+
+        $product = $result["data"];
+
+        $data["CategoryID"]  = $data["CategoryID"]  ?? $product["CategoryID"];
+        $data["ProductName"] = $data["ProductName"] ?? $product["ProductName"];
+        $data["Price"]       = $data["Price"]       ?? $product["Price"];
+        $data["Discount"]    = $data["Discount"]    ?? $product["Discount"];
+        $data["Description"] = $data["Description"] ?? $product["Description"];
+        $data["Stock"]       = $data["Stock"]       ?? $product["Stock"];
+        $data["Status"]      = $data["Status"]      ?? $product["Status"];
+        $data["OldImage"]    = $product["Image"];
+
+        $image = UploadHelper::uploadImage(
+            $data["Image"],
+            "products",
+            $data["OldImage"]
+        );
+
+        if ($image["success"] === false) {
+            return [
+                "success" => false,
+                "message" => "Upload ảnh thất bại."
+            ];
+        }
+
+        $data["Image"] = $image["data"];
+
+        $status = $this->productRepository->editProduct($data);
+
+        return [
+            "success" => $status,
+            "message" => $status
+                ? "Sửa sản phẩm thành công."
+                : "Sửa sản phẩm thất bại."
+        ];
+    }
+
     public function deleteProduct($productid)
     {
         $oldImage = $this->productRepository->getImageByProductID($productid);

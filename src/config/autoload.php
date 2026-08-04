@@ -11,7 +11,6 @@ spl_autoload_register(function ($class) {
         __DIR__ . '/../app/middlewares/',
         __DIR__ . '/../app/exceptions/',
         __DIR__ . '/../app/controllers/api/',
-
     ];
 
     foreach ($folders as $folder) {

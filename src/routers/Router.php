@@ -29,6 +29,22 @@ class Router
         ];
     }
 
+    public function patch($uri, $action, $middleware = [])
+    {
+        $this->routes['PATCH'][$uri] = [
+            'action' => $action,
+            'middleware' => $middleware
+        ];
+    }
+
+    public function delete($uri, $action, $middleware = [])
+    {
+        $this->routes['DELETE'][$uri] = [
+            'action' => $action,
+            'middleware' => $middleware
+        ];
+    }
+
     // gọi controler và method tương ứng
     public function dispatch($uri, $method)
     {

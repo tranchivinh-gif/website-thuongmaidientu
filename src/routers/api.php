@@ -3,11 +3,11 @@
 // sản phẩm
 $router->get('/api/products', 'ApiProductController@index');
 
-$router->get("/api/products/{id:int}", "ApiProductController@detail");
+$router->get("/api/products/{id:int}", "ApiProductController@show");
 
 $router->post(
     "/api/products",
-    "ApiProductController@add",
+    "ApiProductController@store",
     [
         [
             "class" => "ApiAuthMiddleware"
@@ -19,7 +19,19 @@ $router->post(
     ]
 );
 
-$router->put('/api/products/{id:int}', 'ApiProductController@add', ['ApiAuthMiddleware']);
+$router->post(
+    "/api/products/{id:int}",
+    "ApiProductController@update",
+    [
+        [
+            "class" => "ApiAuthMiddleware"
+        ],
+        [
+            "class" => "ApiRoleMiddleware",
+            "roles" => [2]
+        ]
+    ]
+);
 
 // đăng nhập
 $router->post('/api/login', 'ApiAuthController@login');

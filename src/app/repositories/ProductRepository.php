@@ -211,7 +211,6 @@ class ProductRepository extends BaseModel
                 WHERE ProductID = ?";
 
         $stmt = $this->db->prepare($sql);
-
         return $stmt->execute([
             $data["CategoryID"],
             $data["ProductName"],
