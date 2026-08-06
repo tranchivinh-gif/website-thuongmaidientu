@@ -33,5 +33,19 @@ $router->post(
     ]
 );
 
+$router->delete(
+    "/api/products/{id:int}",
+    "ApiProductController@delete",
+    [
+        [
+            "class" => "ApiAuthMiddleware"
+        ],
+        [
+            "class" => "ApiRoleMiddleware",
+            "roles" => [2]
+        ]
+    ]
+);
+
 // đăng nhập
 $router->post('/api/login', 'ApiAuthController@login');

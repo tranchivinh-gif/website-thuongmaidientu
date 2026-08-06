@@ -91,4 +91,14 @@ class ApiProductController extends BaseApiController
             $result["success"] ? 200 : 400
         );
     }
+
+    public function delete($productid)
+    {
+        $result = $this->productService->deleteProduct($productid);
+
+        return $this->json(
+            $result,
+            $result["success"] ? 200 : 400
+        );
+    }
 }
